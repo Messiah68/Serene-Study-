@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serene Study — Atmospheric Focus Sanctuary</title>
+  <!-- Custom Study Logo Favicon (Open Book + Graduation Cap) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M32 10L12 19l20 9 20-9-20-9z' fill='url(%23g)'/%3E%3Cpath d='M20 23.5v6.5c0 2.5 5.4 5 12 5s12-2.5 12-5v-6.5' fill='none' stroke='%23e0f2fe' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M52 19v10' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M14 38c6-2 12-1 18 3 6-4 12-5 18-3v14c-6-2-12-1-18 3-6-4-12-5-18-3V38z' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3Cline x1='32' y1='41' x2='32' y2='55' stroke='%2338bdf8' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #07090d;
+      color: #f8fafc;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    /* Full-Viewport 60fps Atmospheric Canvas */
+    #sceneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Cinematic Live Photo Wallpaper Layer (Ken Burns Motion + Scrim) */
+    #liveWallpaperLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #07090d;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    #liveWallpaperLayer.is-active {
+      opacity: 1;
+    }
+    #liveWallpaperImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.74) contrast(1.06) saturate(1.08);
+      transform-origin: center center;
+      animation: livePhotoKenBurns 30s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    #liveWallpaperScrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 10, 18, 0.28) 0%, rgba(6, 10, 18, 0.62) 100%);
+    }
+    @keyframes livePhotoKenBurns {
+      0% {
+        transform: scale(1.0) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+      }
+      100% {
+        transform: scale(1.09) translate3d(1.0%, 0.6%, 0);
+      }
+    }
+
+    /* Frosted Glass Surfaces */
+    .glass-dark {
+      background: rgba(14, 17, 24, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-popover {
+      background: rgba(16, 18, 25, 0.93);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Dynamic Contrast Adaptation for Bright Snow Background */
+    body.contrast-light .hero-text {
+      color: #0c2340;
+      text-shadow: 0 2px 20px rgba(255, 255, 255, 0.6);
+    }
+    body.contrast-light .hero-subtext {
+      color: rgba(12, 35, 64, 0.82);
+    }
+    body.contrast-light .status-pill {
+      background: rgba(255, 255, 255, 0.66);
+      color: #0c2340;
+      border-color: rgba(12, 35, 64, 0.14);
+    }
+    body.contrast-light .btn-primary-hero {
+      background: #0f243e;
+      color: #f8fafc;
+      box-shadow: 0 10px 26px -6px rgba(12, 35, 64, 0.45);
+    }
+    body.contrast-light .btn-primary-hero:hover {
+      background: #17355a;
+    }
+    body.contrast-light .btn-secondary-hero {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0c2340;
+      border: 1px solid rgba(12, 35, 64, 0.15);
+    }
+    body.contrast-light .btn-secondary-hero:hover {
+      background: rgba(255, 255, 255, 0.90);
+    }
+    body.contrast-light .dock-surface {
+      background: rgba(255, 255, 255, 0.66);
+      color: #0c2340;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 32px -8px rgba(12, 35, 64, 0.2);
+    }
+    body.contrast-light .dock-btn:hover {
+      background: rgba(12, 35, 64, 0.09);
+    }
+    body.contrast-light .quote-text {
+      color: rgba(12, 35, 64, 0.76);
+    }
+    body.contrast-light .subbar-surface {
+      background: rgba(255, 255, 255, 0.62);
+      color: #0c2340;
+      border-color: rgba(12, 35, 64, 0.14);
+    }
+    body.contrast-light .subbar-btn-active {
+      background: #0f243e;
+      color: #ffffff;
+    }
+    body.contrast-light .creator-badge {
+      background: rgba(255, 255, 255, 0.62);
+      color: rgba(12, 35, 64, 0.85);
+      border: 1px solid rgba(12, 35, 64, 0.14);
+      box-shadow: 0 8px 24px -6px rgba(12, 35, 64, 0.16);
+    }
+
+    /* Dark Sky Default Contrast */
+    body:not(.contrast-light) .hero-text {
+      color: #f8fafc;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.5);
+    }
+    body:not(.contrast-light) .hero-subtext {
+      color: rgba(248, 250, 252, 0.78);
+    }
+    body:not(.contrast-light) .status-pill {
+      background: rgba(255, 255, 255, 0.11);
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    body:not(.contrast-light) .btn-primary-hero {
+      background: #f8fafc;
+      color: #0b1220;
+      box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
+    }
+    body:not(.contrast-light) .btn-primary-hero:hover {
+      background: #ffffff;
+    }
+    body:not(.contrast-light) .btn-secondary-hero {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    body:not(.contrast-light) .btn-secondary-hero:hover {
+      background: rgba(255, 255, 255, 0.20);
+    }
+    body:not(.contrast-light) .dock-surface {
+      background: rgba(14, 17, 24, 0.74);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+    }
+    body:not(.contrast-light) .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.10);
+    }
+    body:not(.contrast-light) .quote-text {
+      color: rgba(248, 250, 252, 0.68);
+    }
+    body:not(.contrast-light) .subbar-surface {
+      background: rgba(14, 17, 24, 0.68);
+      color: #e2e8f0;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    body:not(.contrast-light) .subbar-btn-active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    body:not(.contrast-light) .creator-badge {
+      background: rgba(14, 17, 24, 0.68);
+      color: rgba(226, 232, 240, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Smooth transitions */
+    .hero-text, .hero-subtext, .status-pill, .btn-primary-hero, .btn-secondary-hero, .dock-surface, .quote-text, .subbar-surface, .creator-badge {
+      transition: color 0.45s ease, background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, text-shadow 0.45s ease, opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .creator-badge-hidden {
+      opacity: 0 !important;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    /* Tactile Button Feedback */
+    .tactile {
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .tactile:active {
+      transform: scale(0.96);
+    }
+
+    /* Flip Clock Cards */
+    .flip-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.16em;
+    }
+    .flip-card {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.14em 0.24em;
+      border-radius: 0.18em;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      line-height: 1;
+    }
+    .flip-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .flip-sep {
+      font-weight: 300;
+      opacity: 0.6;
+      margin: 0 -0.04em;
+    }
+    @keyframes flipPulse {
+      0% { transform: perspective(420px) rotateX(-14deg); }
+      100% { transform: perspective(420px) rotateX(0deg); }
+    }
+    .flip-animate {
+      animation: flipPulse 0.22s ease-out;
+    }
+
+    /* Clock Size Scaling */
+    .clock-size-small {
+      font-size: clamp(2.8rem, 6.8vw, 5rem);
+    }
+    .clock-size-medium {
+      font-size: clamp(4rem, 10vw, 7.6rem);
+    }
+    .clock-size-large {
+      font-size: clamp(5rem, 13vw, 10rem);
+    }
+    .clock-bigflip.clock-size-small {
+      font-size: clamp(3.1rem, 7.4vw, 5.4rem);
+    }
+    .clock-bigflip.clock-size-medium {
+      font-size: clamp(4.2rem, 10.5vw, 7.8rem);
+    }
+    .clock-bigflip.clock-size-large {
+      font-size: clamp(5.2rem, 13.5vw, 10.2rem);
+    }
+
+    /* Right-Hand Collapsible Task Drawer */
+    #taskDrawer {
+      background: rgba(15, 17, 22, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-left: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #taskDrawer.drawer-closed {
+      transform: translateX(100%);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hide number spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cinematic Live Photo Wallpaper Layer -->
+  <div id="liveWallpaperLayer" aria-hidden="true">
+    <img id="liveWallpaperImg" src="" alt="" />
+    <div id="liveWallpaperScrim"></div>
+  </div>
+
+  <!-- Full-Viewport 60fps Atmospheric Canvas -->
+  <canvas id="sceneCanvas"></canvas>
+
+  <!-- Drag & Drop JSON Restore Overlay -->
+  <div id="dropOverlay" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/75 backdrop-blur-md pointer-events-none">
+    <div class="glass-popover rounded-3xl px-8 py-6 text-center border border-sky-400/35">
+      <div class="text-lg font-semibold text-white">Drop your .json save file</div>
+      <div class="text-xs text-slate-300 mt-1">Serene Study will restore your tasks, study logs, and settings instantly.</div>
+    </div>
+  </div>
+
+  <!-- 1-Click Reconnect Banner for Linked Laptop Save File -->
+  <div id="reconnectBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden glass-popover rounded-2xl px-4 py-2.5 flex items-center gap-3 text-xs text-slate-100 border border-sky-400/30">
+    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+    <span>Reconnect save file <strong id="reconnectFileName" class="text-white">serene-study-save.json</strong> to auto-sync?</span>
+    <button id="reconnectFileBtn" class="tactile px-3 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold">Reconnect</button>
+    <button id="dismissReconnectBtn" class="text-slate-400 hover:text-white text-base leading-none px-1">&times;</button>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="fixed top-0 inset-x-0 h-14 z-30 px-4 sm:px-6 flex items-center justify-between bg-black/40 backdrop-blur-xl border-b border-white/[0.08]">
+    <!-- Left: Study Logo + Dynamic IST Greeting -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Custom Study Logo (Open Book + Graduation Cap) -->
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400/20 to-indigo-500/25 border border-sky-400/30 flex items-center justify-center shadow-lg shadow-sky-500/10">
+          <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="studyLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <path d="M32 10L12 19l20 9 20-9-20-9z" fill="url(#studyLogoGrad)" />
+            <path d="M20 23.5v6.5c0 2.5 5.4 5 12 5s12-2.5 12-5v-6.5" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M52 19v10" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M14 38c6-2 12-1 18 3 6-4 12-5 18-3v14c-6-2-12-1-18 3-6-4-12-5-18-3V38z" stroke="url(#studyLogoGrad)" stroke-width="3" stroke-linejoin="round" />
+            <line x1="32" y1="41" x2="32" y2="55" stroke="#38bdf8" stroke-width="2.6" />
+          </svg>
+        </div>
+        <span class="text-sm font-semibold tracking-tight text-white">Serene Study</span>
+      </div>
+
+      <!-- Dynamic IST Greeting Pill (Clickable to Edit Name) -->
+      <button id="topGreetingPill" type="button" class="tactile hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs text-slate-200 truncate group" title="Click to change your name">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="topGreetingText" class="truncate">Good Evening, Friend</span>
+        <svg class="w-3 h-3 text-slate-400 group-hover:text-sky-300 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right: Studied Today Pill + Storage Pill + Welcome Brief Bell -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="topProgressBtn" class="tactile flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs text-slate-100" title="View Daily Study Progress">
+        <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2c.6 3.2 4 5.2 4 9.2A4 4 0 0 1 8 11.2c0-1.5.7-2.8 1.4-3.8-.2 1.2.4 2.2 1.3 2.5C10.5 7.4 11.4 4.8 12 2zm0 11.5c-1.4 0-2.5 1.1-2.5 2.5a2.5 2.5 0 0 0 5 0c0-1.4-1.1-2.5-2.5-2.5z"/></svg>
+          <span id="topStreakCount">0</span>
+        </span>
+        <span class="text-white/25">|</span>
+        <span class="text-slate-300">Studied Today: <strong id="topTodayTime" class="text-white tabular-nums">0m</strong></span>
+      </button>
+
+      <button id="topStorageBtn" class="tactile hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs text-slate-200" title="Laptop Save & Sync">
+        <span id="storageDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="storageStatusText" class="max-w-[140px] truncate">Saved Locally</span>
+      </button>
+
+      <button id="topBriefBtn" class="tactile relative p-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-slate-200" title="Daily Welcome &amp; Tasks Brief">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span id="topBriefBadge" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="relative z-10 w-full h-full pt-14 flex flex-col items-center justify-between">
+
+    <!-- Upper Center: 4-Mode Frosted Glass Switcher -->
+    <div class="w-full flex flex-col items-center pt-5 sm:pt-7 px-4">
+      <div class="glass-dark rounded-full p-1 inline-flex items-center gap-0.5 sm:gap-1" role="tablist" aria-label="Study Modes">
+        <button data-app-mode="timer" class="mode-pill tactile px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-white bg-white/15 border border-white/15">Timer</button>
+        <button data-app-mode="clock" class="mode-pill tactile px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 border border-transparent">Clock</button>
+        <button data-app-mode="pomodoro" class="mode-pill tactile px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 border border-transparent">Pomodoro</button>
+        <button data-app-mode="stopwatch" class="mode-pill tactile px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 border border-transparent">Stopwatch</button>
+      </div>
+
+      <!-- Contextual Sub-Bar: Timer Presets & Custom Duration -->
+      <div id="timerSubBar" class="mt-3 subbar-surface backdrop-blur-md border rounded-2xl px-3 py-1.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
+        <button data-preset-min="15" class="timer-preset-btn tactile px-2.5 py-1 rounded-xl hover:bg-current/10 font-medium">15m</button>
+        <button data-preset-min="30" class="timer-preset-btn tactile px-2.5 py-1 rounded-xl hover:bg-current/10 font-medium">30m</button>
+        <button data-preset-min="45" class="timer-preset-btn tactile px-2.5 py-1 rounded-xl hover:bg-current/10 font-medium">45m</button>
+        <button data-preset-min="60" class="timer-preset-btn tactile px-2.5 py-1 rounded-xl hover:bg-current/10 font-medium">60m</button>
+        <span class="opacity-25 mx-0.5">|</span>
+        <button id="timerDecBtn" class="tactile w-6 h-6 rounded-lg hover:bg-current/10 font-bold" aria-label="Decrease timer minutes">−</button>
+        <input id="timerMinInput" type="number" min="1" max="360" value="25" class="w-10 text-center bg-transparent font-semibold focus:outline-none tabular-nums" aria-label="Timer minutes" />
+        <span class="opacity-70">m</span>
+        <button id="timerIncBtn" class="tactile w-6 h-6 rounded-lg hover:bg-current/10 font-bold" aria-label="Increase timer minutes">+</button>
+      </div>
+
+      <!-- Contextual Sub-Bar: Pomodoro Phase Tabs & Auto Cycle -->
+      <div id="pomoSubBar" class="hidden mt-3 subbar-surface backdrop-blur-md border rounded-2xl px-3 py-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
+        <div class="flex items-center gap-1">
+          <button data-pomo-phase="study" class="pomo-phase-btn tactile px-3 py-1 rounded-xl font-medium">Study</button>
+          <button data-pomo-phase="shortBreak" class="pomo-phase-btn tactile px-3 py-1 rounded-xl font-medium">Short Break</button>
+          <button data-pomo-phase="longBreak" class="pomo-phase-btn tactile px-3 py-1 rounded-xl font-medium">Long Break</button>
+        </div>
+
+        <span class="opacity-25 hidden sm:inline">|</span>
+
+        <div class="flex items-center gap-1.5">
+          <button id="pomoDecBtn" class="tactile w-6 h-6 rounded-lg hover:bg-current/10 flex items-center justify-center font-bold" aria-label="Decrease pomodoro minutes">−</button>
+          <input id="pomoMinInput" type="number" min="1" max="180" value="25" class="w-10 text-center bg-transparent font-semibold focus:outline-none tabular-nums" aria-label="Pomodoro minutes" />
+          <span class="opacity-70">m</span>
+          <button id="pomoIncBtn" class="tactile w-6 h-6 rounded-lg hover:bg-current/10 flex items-center justify-center font-bold" aria-label="Increase pomodoro minutes">+</button>
+        </div>
+
+        <span class="opacity-25 hidden sm:inline">|</span>
+
+        <button id="autoCycleToggleBtn" class="tactile flex items-center gap-1.5 px-2.5 py-1 rounded-xl hover:bg-current/10" title="Auto Cycle: Study → Short Break (x4) → Long Break">
+          <span class="opacity-80">Auto Cycle:</span>
+          <strong id="autoCycleLabel">ON</strong>
+          <span class="flex items-center gap-1 ml-1">
+            <span class="pomo-dot w-1.5 h-1.5 rounded-full bg-current opacity-25"></span>
+            <span class="pomo-dot w-1.5 h-1.5 rounded-full bg-current opacity-25"></span>
+            <span class="pomo-dot w-1.5 h-1.5 rounded-full bg-current opacity-25"></span>
+            <span class="pomo-dot w-1.5 h-1.5 rounded-full bg-current opacity-25"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Centerpiece: Giant Time Display + Status Pill + Action Buttons -->
+    <div class="flex flex-col items-center justify-center px-4 text-center my-auto w-full max-w-4xl">
+      <!-- Clock Greeting (Visible in Clock Mode) -->
+      <div id="clockGreeting" class="hidden hero-subtext text-sm sm:text-base font-medium tracking-wide mb-2">Good Evening, Friend</div>
+
+      <!-- Giant Tabular Time Display -->
+      <div id="timeDisplay" class="hero-text clock-size-medium font-normal tracking-tight tabular-nums leading-none select-none">
+        00:25:00
+      </div>
+
+      <!-- Clock Date Line (Visible in Clock Mode) -->
+      <div id="clockDateLine" class="hidden hero-subtext text-sm sm:text-base mt-3 font-normal">Friday, January 1, 2027</div>
+
+      <!-- Status Pill -->
+      <div id="statusPill" class="status-pill mt-4 px-4 py-1 rounded-full text-xs font-medium backdrop-blur-md border">
+        Ready
+      </div>
+
+      <!-- Action Pill Buttons -->
+      <div id="actionButtonsRow" class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button id="primaryBtn" class="btn-primary-hero tactile h-11 px-7 rounded-full font-medium text-sm flex items-center gap-2">
+          <svg id="primaryPlaySvg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <svg id="primaryPauseSvg" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+          <span id="primaryBtnLabel">Start</span>
+        </button>
+
+        <button id="resetBtn" class="btn-secondary-hero tactile h-11 px-6 rounded-full font-medium text-sm flex items-center gap-2 backdrop-blur-md">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+
+        <button id="contextBtn" class="btn-secondary-hero tactile hidden h-11 px-5 rounded-full font-medium text-sm flex items-center gap-2 backdrop-blur-md">
+          <span id="contextBtnLabel">Skip</span>
+        </button>
+      </div>
+
+      <!-- Stopwatch Laps -->
+      <div id="lapsContainer" class="hidden mt-5 w-full max-w-xs max-h-28 overflow-y-auto subbar-surface backdrop-blur-md border rounded-2xl p-2.5 text-xs space-y-1.5"></div>
+    </div>
+
+    <!-- Bottom Center: Floating Frosted Dock & Rotating Quote -->
+    <div class="w-full flex flex-col items-center pb-4 sm:pb-6 px-4 gap-2.5">
+      <div class="dock-surface backdrop-blur-xl rounded-full px-2 py-1.5 inline-flex items-center gap-0.5 sm:gap-1">
+        <button id="dockTasksBtn" class="dock-btn tactile px-3 sm:px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Tasks</span>
+        </button>
+
+        <span class="opacity-20 text-xs">|</span>
+
+        <button id="dockSoundBtn" class="dock-btn tactile px-3 sm:px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>Sound</span>
+        </button>
+
+        <span class="opacity-20 text-xs">|</span>
+
+        <button id="dockProgressBtn" class="dock-btn tactile px-3 sm:px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Progress</span>
+        </button>
+
+        <span class="opacity-20 text-xs">|</span>
+
+        <button id="dockStyleBtn" class="dock-btn tactile px-3 sm:px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+          <span>Style</span>
+        </button>
+
+        <span class="opacity-20 text-xs hidden sm:inline">|</span>
+
+        <button id="dockFullscreenBtn" class="dock-btn tactile hidden sm:flex px-3 sm:px-4 py-1.5 rounded-full text-xs font-medium items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          <span>Full screen</span>
+        </button>
+      </div>
+
+      <p id="studyQuote" class="quote-text text-xs italic text-center max-w-md px-4">
+        "Small, calm steps every day build mountains."
+      </p>
+    </div>
+  </main>
+
+  <!-- ==================== RIGHT-HAND EDGE CHEVRON TOGGLE ==================== -->
+  <button id="drawerEdgeToggle" class="fixed right-0 top-1/2 -translate-y-1/2 z-30 w-6 h-12 rounded-l-xl bg-black/55 hover:bg-black/75 border border-r-0 border-white/15 text-slate-300 flex items-center justify-center backdrop-blur-md transition-all duration-300" title="Toggle My Tasks">
+    <svg id="drawerEdgeChevron" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <!-- ==================== COLLAPSIBLE RIGHT-HAND "MY TASKS" DRAWER ==================== -->
+  <aside id="taskDrawer" class="fixed top-14 right-0 bottom-0 w-80 sm:w-96 z-40 flex flex-col drawer-closed">
+    <div class="px-5 pt-5 pb-3 border-b border-white/[0.08]">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-white">My Tasks</h2>
+          <span id="drawerTaskCount" class="text-[11px] text-slate-400 tabular-nums">0 of 0</span>
+        </div>
+        <button id="closeDrawerBtn" class="tactile p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 text-lg leading-none" aria-label="Close Tasks">&times;</button>
+      </div>
+
+      <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden mb-3">
+        <div id="drawerProgressBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <label for="taskDateInput" class="text-slate-400">Plan Date (IST):</label>
+        <input id="taskDateInput" type="date" class="bg-white/[0.06] border border-white/10 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none [color-scheme:dark]" />
+      </div>
+    </div>
+
+    <form id="addTaskForm" class="px-5 py-3 border-b border-white/[0.06] flex items-center gap-2">
+      <span class="text-slate-500 text-lg leading-none">+</span>
+      <input id="newTaskInput" type="text" placeholder="Add a task for this day..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" required />
+      <button type="submit" class="tactile px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white">Add</button>
+    </form>
+
+    <div id="drawerTaskList" class="flex-1 overflow-y-auto px-4 py-3 space-y-2"></div>
+
+    <div class="p-4 border-t border-white/[0.08] space-y-2 bg-black/25">
+      <button id="previewMorningBtn" class="tactile w-full py-2 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/25 text-amber-200 text-xs font-medium flex items-center justify-center gap-2">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+        Preview Welcome Popup
+      </button>
+      <button id="notifToggleBtn" class="tactile w-full py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-300 text-xs font-medium">
+        Enable Desktop Notifications
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== STYLE & SCENE POPOVER ==================== -->
+  <div id="stylePopover" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden w-[345px] max-w-[92vw] max-h-[75vh] overflow-y-auto glass-popover rounded-3xl p-5 text-slate-100">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-sm font-semibold text-white">Customize Sanctuary</h3>
+      <button id="closeStyleBtn" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+    </div>
+
+    <!-- Clock Style -->
+    <div class="mb-5">
+      <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Clock Face Style</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button data-clock-style="classic" class="style-clock-btn tactile py-2.5 px-2 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+          <div class="text-sm font-medium text-white tabular-nums">25:00</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Classic</div>
+        </button>
+        <button data-clock-style="flip" class="style-clock-btn tactile py-2.5 px-2 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+          <div class="text-sm font-semibold text-white tabular-nums">25 00</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Flip</div>
+        </button>
+        <button data-clock-style="bigFlip" class="style-clock-btn tactile py-2.5 px-2 rounded-2xl bg-white/[0.06] border border-white/10 text-center">
+          <div class="text-base font-bold text-white tabular-nums leading-tight">25 00</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Big Flip</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Photo Wallpapers (Real Photography + Ken Burns + 60fps Overlay) -->
+    <div class="mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Live Photo Wallpapers</span>
+        <span class="text-[10px] text-amber-300">Live Motion + 60fps FX</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-scene="photoWarmLibrary" class="style-scene-btn tactile relative h-16 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end bg-amber-950 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), url('https://images.pexels.com/photos/34986191/pexels-photo-34986191.jpeg?auto=compress&cs=tinysrgb&w=400');">
+          <span class="text-xs font-semibold text-white drop-shadow">Cozy Library</span>
+          <span class="text-[10px] text-amber-200/90 drop-shadow">Warm books &amp; glow</span>
+        </button>
+        <button data-scene="photoMountainDesk" class="style-scene-btn tactile relative h-16 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end bg-slate-900 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), url('https://images.pexels.com/photos/9930098/pexels-photo-9930098.jpeg?auto=compress&cs=tinysrgb&w=400');">
+          <span class="text-xs font-semibold text-white drop-shadow">Window Study Desk</span>
+          <span class="text-[10px] text-slate-200/90 drop-shadow">Laptop &amp; mountains</span>
+        </button>
+        <button data-scene="photoSnowCabin" class="style-scene-btn tactile relative h-16 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end bg-slate-900 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), url('https://images.pexels.com/photos/4969846/pexels-photo-4969846.jpeg?auto=compress&cs=tinysrgb&w=400');">
+          <span class="text-xs font-semibold text-white drop-shadow">Snowy Night Cabin</span>
+          <span class="text-[10px] text-sky-100/90 drop-shadow">Glowing hut + snow</span>
+        </button>
+        <button data-scene="photoTokyoRain" class="style-scene-btn tactile relative h-16 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end bg-indigo-950 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.78) 100%), url('https://images.pexels.com/photos/18867525/pexels-photo-18867525.jpeg?auto=compress&cs=tinysrgb&w=400');">
+          <span class="text-xs font-semibold text-white drop-shadow">Tokyo Neon Rain</span>
+          <span class="text-[10px] text-fuchsia-200/90 drop-shadow">Night street + rain</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Scene Picker (6 Cozy 60fps Scenes) -->
+    <div class="mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] uppercase tracking-wider text-slate-400">Live Atmospheric Vibes</span>
+        <span class="text-[10px] text-sky-300">6 Scenes · 60fps</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-scene="forestCabin" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: linear-gradient(160deg, #052e16 0%, #064e3b 55%, #022c22 100%);">
+          <span class="text-xs font-semibold text-emerald-100">Forest Cabin</span>
+          <span class="text-[10px] text-emerald-200/80">Pine twilight &amp; fireflies</span>
+        </button>
+        <button data-scene="starfall" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: radial-gradient(circle at 75% 25%, #1e293b, #05070e 78%);">
+          <span class="text-xs font-semibold text-white">Starfall</span>
+          <span class="text-[10px] text-slate-300">Cosmos &amp; meteors</span>
+        </button>
+        <button data-scene="oceanTide" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: linear-gradient(180deg, #0f172a 38%, #0284c7 68%, #38bdf8 100%);">
+          <span class="text-xs font-semibold text-white">Ocean Tide</span>
+          <span class="text-[10px] text-sky-100">Bioluminescent waves</span>
+        </button>
+        <button data-scene="sakuraDusk" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: linear-gradient(160deg, #1e1b4b 0%, #6b21a8 55%, #f472b6 100%);">
+          <span class="text-xs font-semibold text-white">Sakura Dusk</span>
+          <span class="text-[10px] text-pink-100">Drifting petals</span>
+        </button>
+        <button data-scene="aurora" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: linear-gradient(160deg, #020617 15%, #0d9488 55%, #7c3aed 100%);">
+          <span class="text-xs font-semibold text-white">Aurora</span>
+          <span class="text-[10px] text-teal-100">Northern lights</span>
+        </button>
+        <button data-scene="zenStudio" class="style-scene-btn tactile relative h-14 rounded-2xl overflow-hidden border border-white/15 text-left p-2.5 flex flex-col justify-end" style="background: radial-gradient(circle at 50% 50%, #27272a 0%, #09090b 82%);">
+          <span class="text-xs font-semibold text-white">Zen Studio</span>
+          <span class="text-[10px] text-slate-400">Minimal breathing</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clock Size -->
+    <div>
+      <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Clock Size</div>
+      <div class="grid grid-cols-3 gap-1.5 bg-white/[0.05] p-1 rounded-2xl border border-white/10">
+        <button data-clock-size="small" class="style-size-btn tactile py-1.5 rounded-xl text-xs font-medium text-slate-300">Small</button>
+        <button data-clock-size="medium" class="style-size-btn tactile py-1.5 rounded-xl text-xs font-medium text-slate-300">Medium</button>
+        <button data-clock-size="large" class="style-size-btn tactile py-1.5 rounded-xl text-xs font-medium text-slate-300">Large</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SOUNDSCAPE & RELAXING MUSIC POPOVER (OFFLINE WEB AUDIO) ==================== -->
+  <div id="soundPopover" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden w-[340px] max-w-[92vw] max-h-[75vh] overflow-y-auto glass-popover rounded-3xl p-5 text-slate-100">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <h3 class="text-sm font-semibold text-white">Relaxing Music &amp; Sounds</h3>
+        <p class="text-[10px] text-slate-400">100% Offline Web Audio Synthesizer</p>
+      </div>
+      <button id="closeSoundBtn" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+    </div>
+
+    <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Relaxing Music</div>
+    <div class="grid grid-cols-2 gap-2 mb-3">
+      <button data-ambient="lofiPiano" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🎹 Lo-Fi Piano</button>
+      <button data-ambient="ambientPad" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">✨ Ambient Pad</button>
+    </div>
+
+    <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Cozy Soundscapes</div>
+    <div class="grid grid-cols-2 gap-2 mb-4">
+      <button data-ambient="coffee" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">☕ Coffee House</button>
+      <button data-ambient="rain" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🌧️ Rainy Day</button>
+      <button data-ambient="ocean" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🌊 Ocean Waves</button>
+      <button data-ambient="fire" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🔥 Fireplace</button>
+      <button data-ambient="forest" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🌲 Night Forest</button>
+      <button data-ambient="brown" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🎧 Brown Noise</button>
+      <button data-ambient="wind" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left">🍃 Soft Wind</button>
+      <button data-ambient="none" class="ambient-btn tactile py-2 px-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-left text-slate-300">🔇 Off (Muted)</button>
+    </div>
+
+    <div class="mb-4">
+      <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+        <span>Master Volume</span>
+        <span id="volumePctLabel">35%</span>
+      </div>
+      <input id="volumeSlider" type="range" min="0" max="100" value="35" class="w-full accent-sky-400 cursor-pointer" />
+    </div>
+
+    <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer pt-3 border-t border-white/10">
+      <span>Session Completion Chime</span>
+      <input id="chimeToggle" type="checkbox" checked class="w-4 h-4 accent-sky-400 rounded cursor-pointer" />
+    </label>
+  </div>
+
+  <!-- ==================== DAILY STUDY PROGRESS MODAL (IST) ==================== -->
+  <div id="progressModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-popover rounded-3xl w-full max-w-lg p-6 max-h-[86vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Daily Study Progress</h3>
+          <p class="text-xs text-slate-400">Automatic IST (Asia/Kolkata) focus tracking</p>
+        </div>
+        <button id="closeProgressBtn" class="tactile p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 my-4">
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3">
+          <div class="text-[11px] text-slate-400">Today</div>
+          <div id="progToday" class="text-lg font-semibold text-white mt-0.5 tabular-nums">0m</div>
+        </div>
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3">
+          <div class="text-[11px] text-slate-400">Current Streak</div>
+          <div id="progStreak" class="text-lg font-semibold text-amber-400 mt-0.5 tabular-nums">0 days</div>
+        </div>
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3">
+          <div class="text-[11px] text-slate-400">Sessions</div>
+          <div id="progSessions" class="text-lg font-semibold text-sky-300 mt-0.5 tabular-nums">0</div>
+        </div>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 mb-4">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-3">Last 7 Days (IST Minutes)</div>
+        <div id="progBarChart" class="h-32 flex items-end justify-between gap-2"></div>
+      </div>
+
+      <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Daily History</div>
+      <div id="progHistoryList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 max-h-40"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LAPTOP SAVE & SYNC MODAL ==================== -->
+  <div id="storageModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-popover rounded-3xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-semibold text-white">Laptop Save &amp; Sync</h3>
+          <p class="text-xs text-slate-400">Triple-layer automatic persistence</p>
+        </div>
+        <button id="closeStorageBtn" class="tactile p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3 my-4 text-xs">
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-white">Layer 1: Instant Browser Storage</span>
+            <span class="text-emerald-400 font-medium">Active</span>
+          </div>
+          <p class="text-slate-400">Auto-saves every change, every 5s while running, and on close to IndexedDB + localStorage.</p>
+        </div>
+
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-white">Layer 2: Direct Laptop Save File</span>
+            <span id="fileSyncBadge" class="text-slate-400">Not Linked</span>
+          </div>
+          <p class="text-slate-400 mb-3">Link a <code class="text-slate-200">serene-study-save.json</code> file on your laptop for direct auto-sync (Chrome / Edge).</p>
+          <div class="flex gap-2">
+            <button id="linkNewFileBtn" class="tactile flex-1 py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-medium">Create Save File</button>
+            <button id="openExistingFileBtn" class="tactile flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium">Open Save File</button>
+          </div>
+        </div>
+
+        <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+          <div class="font-semibold text-white mb-1">Layer 3: Universal JSON Backup</div>
+          <p class="text-slate-400 mb-3">Download a backup anytime, or drag &amp; drop any <code class="text-slate-200">.json</code> file onto the window.</p>
+          <div class="flex gap-2">
+            <button id="exportJsonBtn" class="tactile flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium">Download Backup (.json)</button>
+            <label class="tactile flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-center cursor-pointer">
+              Import Backup (.json)
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSONALIZED DAILY WELCOME POPUP ==================== -->
+  <div id="morningModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-popover rounded-3xl w-full max-w-md p-6 border border-sky-400/25">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <span id="morningGreetingSub" class="text-[11px] uppercase tracking-widest text-sky-300 font-semibold">Good Evening • Let's make today count</span>
+          <h3 id="morningHelloTitle" class="text-xl font-semibold text-white mt-0.5">Hello Friend</h3>
+          <p id="morningDateLabel" class="text-xs text-slate-400 mt-0.5">Today · IST</p>
+        </div>
+        <button id="closeMorningBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div id="morningTasksList" class="space-y-2 max-h-56 overflow-y-auto pr-1 my-4"></div>
+
+      <form id="morningAddForm" class="flex gap-2 mb-4">
+        <input id="morningAddInput" type="text" placeholder="Quick-add a task for today..." class="flex-1 bg-white/[0.06] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+        <button type="submit" class="tactile px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-white">Add</button>
+      </form>
+
+      <button id="morningStartDayBtn" class="tactile w-full py-2.5 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-slate-100">
+        Begin My Focus Session
+      </button>
+
+      <div class="mt-4 pt-3 border-t border-white/[0.07] text-center text-[11px] text-slate-400/80 tracking-wide">
+        Created by <span class="text-slate-200 font-medium">Wriddhiman</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT DISPLAY NAME MODAL ==================== -->
+  <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+    <div class="glass-popover rounded-3xl w-full max-w-sm p-6 border border-white/15">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold text-white">Your Display Name</h3>
+        <button id="closeNameBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Used in your top greeting and daily 8:00 AM IST welcome brief. Automatically detected on Windows desktop app.</p>
+      <form id="nameForm" class="space-y-3">
+        <input id="nameInput" type="text" maxlength="32" placeholder="Enter your name..." class="w-full bg-white/[0.06] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+        <div class="flex gap-2">
+          <button type="button" id="cancelNameBtn" class="tactile flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-slate-200">Cancel</button>
+          <button type="submit" class="tactile flex-1 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-xs font-semibold text-slate-950">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Aesthetic Creator Signature Badge -->
+  <div id="creatorBadge" class="creator-badge fixed bottom-4 right-4 z-20 hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl text-[11px] font-medium tracking-wide select-none">
+    <svg class="w-3 h-3 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l2.1 6.2L20 10.3l-5.9 2.1L12 18.6l-2.1-6.2L4 10.3l5.9-2.1L12 2z" />
+    </svg>
+    <span>Created by <strong class="font-semibold">Wriddhiman</strong></span>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="glass-popover rounded-xl px-4 py-2.5 text-xs font-medium text-slate-100 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+      <span id="toastMsg">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ACCURATE IST (Asia/Kolkata) DATE, TIME & GREETING ENGINE
+      // =========================================================================
+      function getISTNow() {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23',
+        });
+        const parts = {};
+        for (const p of fmt.formatToParts(now)) {
+          parts[p.type] = p.value;
+        }
+        const dateKey = `${parts.year}-${parts.month}-${parts.day}`;
+        const hour = parseInt(parts.hour, 10) % 24;
+        const minute = parseInt(parts.minute, 10);
+        const second = parseInt(parts.second, 10);
+
+        const time24 = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
+        const time12 = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(now);
+
+        const prettyDate = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+        }).format(now);
+
+        let greeting = 'Good Night';
+        let greetingSubtitle = 'Quiet focus for a calm night';
+        if (hour >= 5 && hour < 12) {
+          greeting = 'Good Morning';
+          greetingSubtitle = 'A fresh start to make today count';
+        } else if (hour >= 12 && hour < 17) {
+          greeting = 'Good Afternoon';
+          greetingSubtitle = 'Keep your momentum going strong';
+        } else if (hour >= 17 && hour < 21) {
+          greeting = 'Good Evening';
+          greetingSubtitle = "Let's make this evening count";
+        }
+
+        return { dateKey, hour, minute, second, time24, time12, prettyDate, greeting, greetingSubtitle };
+      }
+
+      function getPastISTDays(count) {
+        const res = [];
+        const nowMs = Date.now();
+        for (let i = count - 1; i >= 0; i--) {
+          const d = new Date(nowMs - i * 86400000);
+          const fmt = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+          });
+          const p = {};
+          for (const part of fmt.formatToParts(d)) p[part.type] = part.value;
+          const weekday = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+          }).format(d);
+          res.push({ dateKey: `${p.year}-${p.month}-${p.day}`, weekday });
+        }
+        return res;
+      }
+
+      function formatDurationHM(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return h > 0 ? `${h}h ${m}m` : `${m}m`;
+      }
+
+      function formatHHMMSS(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return [
+          String(h).padStart(2, '0'),
+          String(m).padStart(2, '0'),
+          String(sec).padStart(2, '0'),
+        ];
+      }
+
+      // =========================================================================
+      // 2. APPLICATION STATE & TRIPLE-LAYER PERSISTENCE
+      // =========================================================================
+      const STORAGE_LS_KEY = 'sereneStudy_sanctuary_v3';
+      const IDB_NAME = 'SereneStudyDB';
+      const IDB_STORE = 'stateStore';
+
+      function createDefaultState() {
+        return {
+          version: 3,
+          userName: '',
+          activeMode: 'timer',
+          timerState: {
+            durationMin: 25,
+            totalMs: 25 * 60 * 1000,
+            remainingMs: 25 * 60 * 1000,
+            status: 'idle',
+          },
+          pomodoroState: {
+            phase: 'study',
+            durations: { study: 25, shortBreak: 5, longBreak: 15 },
+            totalMs: 25 * 60 * 1000,
+            remainingMs: 25 * 60 * 1000,
+            status: 'idle',
+            autoCycle: true,
+            completedShortBreaks: 0,
+          },
+          stopwatchState: {
+            elapsedMs: 0,
+            status: 'idle',
+            laps: [],
+          },
+          studyLogByDate: {},
+          totalSessions: 0,
+          tasksByDate: {},
+          lastGreetingPopupDate: '',
+          styleSettings: {
+            clockStyle: 'classic',
+            clockSize: 'medium',
+            scene: 'photoWarmLibrary',
+          },
+          soundSettings: {
+            ambient: 'none',
+            volume: 35,
+            chime: true,
+          },
+        };
+      }
+
+      let state = createDefaultState();
+      let linkedFileHandle = null;
+      let fileWritePending = false;
+      let lastFrameTs = 0;
+      let studySecAccumulatorMs = 0;
+      let lastPersistTickTs = 0;
+
+      function formatDisplayName(raw) {
+        const clean = String(raw || '').trim();
+        if (!clean) return 'Friend';
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
+      }
+
+      function getDisplayName() {
+        return formatDisplayName(state.userName);
+      }
+
+      async function detectSystemUserName() {
+        try {
+          if (window.electronAPI && typeof window.electronAPI.getUserName === 'function') {
+            const osName = await window.electronAPI.getUserName();
+            if (osName && String(osName).trim() && !state.userName) {
+              state.userName = formatDisplayName(osName);
+              saveAllState();
+            }
+          }
+        } catch {}
+      }
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+          const req = indexedDB.open(IDB_NAME, 3);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet(key) {
+        try {
+          const db = await openIDB();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          });
+        } catch {
+          return null;
+        }
+      }
+
+      async function idbSet(key, val) {
+        try {
+          const db = await openIDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch {
+          // Safe fallback
+        }
+      }
+
+      function mergeState(saved) {
+        if (!saved || typeof saved !== 'object') return;
+        const base = createDefaultState();
+        const logs = saved.studyLogByDate || saved.dailyLogs || {};
+        const validScenes = new Set([
+          'photoWarmLibrary',
+          'photoMountainDesk',
+          'photoSnowCabin',
+          'photoTokyoRain',
+          'forestCabin',
+          'starfall',
+          'oceanTide',
+          'sakuraDusk',
+          'aurora',
+          'zenStudio',
+        ]);
+        const mergedStyle = { ...base.styleSettings, ...(saved.styleSettings || {}) };
+        if (!validScenes.has(mergedStyle.scene)) {
+          mergedStyle.scene = base.styleSettings.scene;
+        }
+        state = {
+          ...base,
+          ...saved,
+          timerState: {
+            ...base.timerState,
+            ...(saved.timerState || {}),
+            status: saved.timerState && saved.timerState.status === 'running' ? 'paused' : ((saved.timerState && saved.timerState.status) || 'idle'),
+          },
+          pomodoroState: {
+            ...base.pomodoroState,
+            ...(saved.pomodoroState || {}),
+            durations: { ...base.pomodoroState.durations, ...((saved.pomodoroState && saved.pomodoroState.durations) || {}) },
+            status: saved.pomodoroState && saved.pomodoroState.status === 'running' ? 'paused' : ((saved.pomodoroState && saved.pomodoroState.status) || 'idle'),
+          },
+          stopwatchState: {
+            ...base.stopwatchState,
+            ...(saved.stopwatchState || {}),
+            status: saved.stopwatchState && saved.stopwatchState.status === 'running' ? 'paused' : ((saved.stopwatchState && saved.stopwatchState.status) || 'idle'),
+          },
+          styleSettings: mergedStyle,
+          soundSettings: { ...base.soundSettings, ...(saved.soundSettings || {}) },
+          studyLogByDate: { ...logs },
+          tasksByDate: { ...(saved.tasksByDate || {}) },
+          lastGreetingPopupDate: saved.lastGreetingPopupDate || saved.lastMorningPopupDate || '',
+        };
+      }
+
+      async function writeToLinkedFile() {
+        if (!linkedFileHandle || fileWritePending) return;
+        try {
+          const perm = await linkedFileHandle.queryPermission({ mode: 'readwrite' });
+          if (perm !== 'granted') return;
+          fileWritePending = true;
+          const writable = await linkedFileHandle.createWritable();
+          await writable.write(JSON.stringify(state, null, 2));
+          await writable.close();
+          updateStorageBadge(`Linked: ${linkedFileHandle.name || 'serene-study-save.json'}`, true);
+        } catch {
+          // Ignore if permission revoked
+        } finally {
+          fileWritePending = false;
+        }
+      }
+
+      function saveAllState() {
+        try {
+          localStorage.setItem(STORAGE_LS_KEY, JSON.stringify(state));
+        } catch {}
+        idbSet('appState', state);
+        if (linkedFileHandle) {
+          writeToLinkedFile();
+        }
+      }
+
+      async function readFromLinkedFile(handle) {
+        try {
+          const file = await handle.getFile();
+          const text = await file.text();
+          if (text.trim()) {
+            mergeState(JSON.parse(text));
+            saveAllState();
+            syncAllUI();
+          }
+          const fname = handle.name || 'serene-study-save.json';
+          updateStorageBadge(`Linked: ${fname}`, true);
+          el.fileSyncBadge.textContent = fname;
+          el.fileSyncBadge.className = 'text-emerald-400 font-medium';
+        } catch {}
+      }
+
+      async function loadAllState() {
+        let loaded = await idbGet('appState');
+        if (!loaded) {
+          try {
+            const raw = localStorage.getItem(STORAGE_LS_KEY) || localStorage.getItem('sereneStudy_sanctuary_v2');
+            if (raw) loaded = JSON.parse(raw);
+          } catch {}
+        }
+        if (loaded) mergeState(loaded);
+
+        const savedHandle = await idbGet('fileHandle');
+        if (savedHandle && typeof savedHandle.queryPermission === 'function') {
+          linkedFileHandle = savedHandle;
+          try {
+            const perm = await savedHandle.queryPermission({ mode: 'readwrite' });
+            if (perm === 'granted') {
+              await readFromLinkedFile(savedHandle);
+            } else {
+              el.reconnectFileName.textContent = savedHandle.name || 'serene-study-save.json';
+              el.reconnectBanner.classList.remove('hidden');
+            }
+          } catch {}
+        }
+      }
+
+      function updateStorageBadge(text, isFileSynced) {
+        el.storageStatusText.textContent = text;
+        el.storageDot.className = `w-2 h-2 rounded-full ${isFileSynced ? 'bg-sky-400' : 'bg-emerald-400'}`;
+      }
+
+      // =========================================================================
+      // 3. DOM REFERENCES
+      // =========================================================================
+      const el = {
+        liveWallpaperLayer: document.getElementById('liveWallpaperLayer'),
+        liveWallpaperImg: document.getElementById('liveWallpaperImg'),
+        canvas: document.getElementById('sceneCanvas'),
+        dropOverlay: document.getElementById('dropOverlay'),
+        reconnectBanner: document.getElementById('reconnectBanner'),
+        reconnectFileName: document.getElementById('reconnectFileName'),
+        reconnectFileBtn: document.getElementById('reconnectFileBtn'),
+        dismissReconnectBtn: document.getElementById('dismissReconnectBtn'),
+        topGreetingPill: document.getElementById('topGreetingPill'),
+        topGreetingText: document.getElementById('topGreetingText'),
+        topProgressBtn: document.getElementById('topProgressBtn'),
+        topStreakCount: document.getElementById('topStreakCount'),
+        topTodayTime: document.getElementById('topTodayTime'),
+        topStorageBtn: document.getElementById('topStorageBtn'),
+        storageDot: document.getElementById('storageDot'),
+        storageStatusText: document.getElementById('storageStatusText'),
+        topBriefBtn: document.getElementById('topBriefBtn'),
+        topBriefBadge: document.getElementById('topBriefBadge'),
+        modePills: document.querySelectorAll('.mode-pill'),
+        timerSubBar: document.getElementById('timerSubBar'),
+        timerPresetBtns: document.querySelectorAll('.timer-preset-btn'),
+        timerDecBtn: document.getElementById('timerDecBtn'),
+        timerIncBtn: document.getElementById('timerIncBtn'),
+        timerMinInput: document.getElementById('timerMinInput'),
+        pomoSubBar: document.getElementById('pomoSubBar'),
+        pomoPhaseBtns: document.querySelectorAll('.pomo-phase-btn'),
+        pomoDecBtn: document.getElementById('pomoDecBtn'),
+        pomoIncBtn: document.getElementById('pomoIncBtn'),
+        pomoMinInput: document.getElementById('pomoMinInput'),
+        autoCycleToggleBtn: document.getElementById('autoCycleToggleBtn'),
+        autoCycleLabel: document.getElementById('autoCycleLabel'),
+        pomoDots: document.querySelectorAll('.pomo-dot'),
+        clockGreeting: document.getElementById('clockGreeting'),
+        timeDisplay: document.getElementById('timeDisplay'),
+        clockDateLine: document.getElementById('clockDateLine'),
+        statusPill: document.getElementById('statusPill'),
+        actionButtonsRow: document.getElementById('actionButtonsRow'),
+        primaryBtn: document.getElementById('primaryBtn'),
+        primaryPlaySvg: document.getElementById('primaryPlaySvg'),
+        primaryPauseSvg: document.getElementById('primaryPauseSvg'),
+        primaryBtnLabel: document.getElementById('primaryBtnLabel'),
+        resetBtn: document.getElementById('resetBtn'),
+        contextBtn: document.getElementById('contextBtn'),
+        contextBtnLabel: document.getElementById('contextBtnLabel'),
+        lapsContainer: document.getElementById('lapsContainer'),
+        studyQuote: document.getElementById('studyQuote'),
+        dockTasksBtn: document.getElementById('dockTasksBtn'),
+        dockSoundBtn: document.getElementById('dockSoundBtn'),
+        dockProgressBtn: document.getElementById('dockProgressBtn'),
+        dockStyleBtn: document.getElementById('dockStyleBtn'),
+        dockFullscreenBtn: document.getElementById('dockFullscreenBtn'),
+        taskDrawer: document.getElementById('taskDrawer'),
+        drawerEdgeToggle: document.getElementById('drawerEdgeToggle'),
+        drawerEdgeChevron: document.getElementById('drawerEdgeChevron'),
+        closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+        drawerTaskCount: document.getElementById('drawerTaskCount'),
+        drawerProgressBar: document.getElementById('drawerProgressBar'),
+        taskDateInput: document.getElementById('taskDateInput'),
+        addTaskForm: document.getElementById('addTaskForm'),
+        newTaskInput: document.getElementById('newTaskInput'),
+        drawerTaskList: document.getElementById('drawerTaskList'),
+        previewMorningBtn: document.getElementById('previewMorningBtn'),
+        notifToggleBtn: document.getElementById('notifToggleBtn'),
+        stylePopover: document.getElementById('stylePopover'),
+        closeStyleBtn: document.getElementById('closeStyleBtn'),
+        styleClockBtns: document.querySelectorAll('.style-clock-btn'),
+        styleSceneBtns: document.querySelectorAll('.style-scene-btn'),
+        styleSizeBtns: document.querySelectorAll('.style-size-btn'),
+        soundPopover: document.getElementById('soundPopover'),
+        closeSoundBtn: document.getElementById('closeSoundBtn'),
+        ambientBtns: document.querySelectorAll('.ambient-btn'),
+        volumeSlider: document.getElementById('volumeSlider'),
+        volumePctLabel: document.getElementById('volumePctLabel'),
+        chimeToggle: document.getElementById('chimeToggle'),
+        progressModal: document.getElementById('progressModal'),
+        closeProgressBtn: document.getElementById('closeProgressBtn'),
+        progToday: document.getElementById('progToday'),
+        progStreak: document.getElementById('progStreak'),
+        progSessions: document.getElementById('progSessions'),
+        progBarChart: document.getElementById('progBarChart'),
+        progHistoryList: document.getElementById('progHistoryList'),
+        storageModal: document.getElementById('storageModal'),
+        closeStorageBtn: document.getElementById('closeStorageBtn'),
+        fileSyncBadge: document.getElementById('fileSyncBadge'),
+        linkNewFileBtn: document.getElementById('linkNewFileBtn'),
+        openExistingFileBtn: document.getElementById('openExistingFileBtn'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        importJsonInput: document.getElementById('importJsonInput'),
+        morningModal: document.getElementById('morningModal'),
+        closeMorningBtn: document.getElementById('closeMorningBtn'),
+        morningGreetingSub: document.getElementById('morningGreetingSub'),
+        morningHelloTitle: document.getElementById('morningHelloTitle'),
+        morningDateLabel: document.getElementById('morningDateLabel'),
+        morningTasksList: document.getElementById('morningTasksList'),
+        morningAddForm: document.getElementById('morningAddForm'),
+        morningAddInput: document.getElementById('morningAddInput'),
+        morningStartDayBtn: document.getElementById('morningStartDayBtn'),
+        nameModal: document.getElementById('nameModal'),
+        closeNameBtn: document.getElementById('closeNameBtn'),
+        cancelNameBtn: document.getElementById('cancelNameBtn'),
+        nameForm: document.getElementById('nameForm'),
+        nameInput: document.getElementById('nameInput'),
+        creatorBadge: document.getElementById('creatorBadge'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toastMsg'),
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMsg.textContent = msg;
+        el.toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2500);
+      }
+
+      // =========================================================================
+      // 4. OFFLINE WEB AUDIO SYNTHESIZER (RELAXING MUSIC, SOUNDSCAPES & CHIME)
+      // =========================================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let activeAudioNodes = [];
+      let activeAudioTimers = [];
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (state.soundSettings.volume / 100) * 0.35;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function stopAmbientSound() {
+        for (const t of activeAudioTimers) {
+          clearInterval(t);
+          clearTimeout(t);
+        }
+        activeAudioTimers = [];
+        for (const n of activeAudioNodes) {
+          try { if (typeof n.stop === 'function') n.stop(); } catch {}
+          try { if (typeof n.disconnect === 'function') n.disconnect(); } catch {}
+        }
+        activeAudioNodes = [];
+      }
+
+      function createNoiseBuffer(ac, seconds = 3, type = 'pink') {
+        const len = Math.floor(ac.sampleRate * seconds);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === 'brown') {
+            lastOut = (lastOut + 0.02 * white) / 1.02;
+            data[i] = lastOut * 3.2;
+          } else if (type === 'pink') {
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2 + white * 0.08) * 0.65;
+          } else {
+            data[i] = white * 0.5;
+          }
+        }
+        return buf;
+      }
+
+      function addLoopingNoise(ac, noiseType, filterType, freq, q = 1, gainVal = 0.6) {
+        const src = ac.createBufferSource();
+        src.buffer = createNoiseBuffer(ac, 3, noiseType);
+        src.loop = true;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.value = freq;
+        filter.Q.value = q;
+
+        const g = ac.createGain();
+        g.gain.value = gainVal;
+
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        src.start();
+        activeAudioNodes.push(src, filter, g);
+        return { src, filter, g };
+      }
+
+      function startAmbientSound(type) {
+        stopAmbientSound();
+        if (!type || type === 'none') return;
+        const ac = ensureAudioCtx();
+        if (!ac) return;
+        masterGain.gain.value = (state.soundSettings.volume / 100) * 0.35;
+
+        if (type === 'rain') {
+          addLoopingNoise(ac, 'pink', 'bandpass', 1100, 0.7, 0.65);
+          addLoopingNoise(ac, 'brown', 'lowpass', 320, 0.8, 0.45);
+        } else if (type === 'brown') {
+          addLoopingNoise(ac, 'brown', 'lowpass', 280, 0.7, 0.9);
+        } else if (type === 'wind') {
+          const { filter } = addLoopingNoise(ac, 'pink', 'bandpass', 420, 2.2, 0.6);
+          const lfo = ac.createOscillator();
+          const lfoGain = ac.createGain();
+          lfo.frequency.value = 0.14;
+          lfoGain.gain.value = 180;
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+          lfo.start();
+          activeAudioNodes.push(lfo, lfoGain);
+        } else if (type === 'ocean') {
+          const { g } = addLoopingNoise(ac, 'pink', 'lowpass', 520, 0.8, 0.45);
+          const lfo = ac.createOscillator();
+          const lfoGain = ac.createGain();
+          lfo.frequency.value = 0.11;
+          lfoGain.gain.value = 0.28;
+          lfo.connect(lfoGain);
+          lfoGain.connect(g.gain);
+          lfo.start();
+          activeAudioNodes.push(lfo, lfoGain);
+        } else if (type === 'fire') {
+          addLoopingNoise(ac, 'brown', 'lowpass', 180, 0.9, 0.75);
+          const crackleTimer = setInterval(() => {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = 900 + Math.random() * 2400;
+            const now = ac.currentTime;
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.exponentialRampToValueAtTime(0.12 * Math.random() + 0.03, now + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.045);
+          }, 180);
+          activeAudioTimers.push(crackleTimer);
+        } else if (type === 'coffee') {
+          // Warm café murmur + distant soft rain
+          addLoopingNoise(ac, 'brown', 'bandpass', 260, 0.9, 0.55);
+          addLoopingNoise(ac, 'pink', 'bandpass', 850, 1.4, 0.22);
+          const clinkTimer = setInterval(() => {
+            if (!audioCtx || audioCtx.state !== 'running' || Math.random() > 0.35) return;
+            const now = ac.currentTime;
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 1850 + Math.random() * 750;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.04, now + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          }, 2600);
+          activeAudioTimers.push(clinkTimer);
+        } else if (type === 'forest') {
+          addLoopingNoise(ac, 'pink', 'lowpass', 360, 0.9, 0.35);
+          const cricketTimer = setInterval(() => {
+            if (!audioCtx || audioCtx.state !== 'running' || Math.random() > 0.55) return;
+            const now = ac.currentTime;
+            for (let i = 0; i < 3; i++) {
+              const osc = ac.createOscillator();
+              const g = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = 4100 + Math.random() * 200;
+              const start = now + i * 0.07;
+              g.gain.setValueAtTime(0.0001, start);
+              g.gain.linearRampToValueAtTime(0.025, start + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, start + 0.055);
+              osc.connect(g);
+              g.connect(masterGain);
+              osc.start(start);
+              osc.stop(start + 0.06);
+            }
+          }, 1900);
+          activeAudioTimers.push(cricketTimer);
+        } else if (type === 'ambientPad') {
+          // Warm evolving harmonic synth drone (Cmaj9)
+          const freqs = [130.81, 196.0, 246.94, 293.66, 329.63];
+          freqs.forEach((f, idx) => {
+            const osc = ac.createOscillator();
+            const filter = ac.createBiquadFilter();
+            const g = ac.createGain();
+            osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.value = f;
+            filter.type = 'lowpass';
+            filter.frequency.value = 720;
+            g.gain.value = 0.085;
+            osc.connect(filter);
+            filter.connect(g);
+            g.connect(masterGain);
+            osc.start();
+            activeAudioNodes.push(osc, filter, g);
+          });
+        } else if (type === 'lofiPiano') {
+          // Soft vinyl warmth + gentle generative lo-fi Rhodes chords
+          addLoopingNoise(ac, 'pink', 'bandpass', 1400, 1.5, 0.08);
+          const chords = [
+            [261.63, 329.63, 392.0, 493.88], // Cmaj7
+            [220.0, 261.63, 329.63, 392.0],  // Am7
+            [174.61, 220.0, 261.63, 329.63], // Fmaj7
+            [196.0, 246.94, 293.66, 392.0],  // G6
+          ];
+          let chordIdx = 0;
+          const playChord = () => {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const now = ac.currentTime;
+            const notes = chords[chordIdx % chords.length];
+            chordIdx++;
+            notes.forEach((freq, i) => {
+              const osc = ac.createOscillator();
+              const filter = ac.createBiquadFilter();
+              const g = ac.createGain();
+              osc.type = 'triangle';
+              osc.frequency.value = freq;
+              filter.type = 'lowpass';
+              filter.frequency.value = 950;
+              const start = now + i * 0.055;
+              g.gain.setValueAtTime(0.0001, start);
+              g.gain.linearRampToValueAtTime(0.11, start + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.0001, start + 3.4);
+              osc.connect(filter);
+              filter.connect(g);
+              g.connect(masterGain);
+              osc.start(start);
+              osc.stop(start + 3.5);
+            });
+          };
+          playChord();
+          activeAudioTimers.push(setInterval(playChord, 3800));
+        }
+      }
+
+      function playCompletionChime() {
+        if (!state.soundSettings.chime) return;
+        const ac = ensureAudioCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const t = now + i * 0.14;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 1.45);
+        });
+      }
+
+      // =========================================================================
+      // 5. 60FPS ATMOSPHERIC CANVAS ENGINE + LIVE PHOTO WALLPAPERS
+      // =========================================================================
+      const LIVE_PHOTO_WALLPAPERS = {
+        photoWarmLibrary: {
+          url: 'https://images.pexels.com/photos/34986191/pexels-photo-34986191.jpeg?auto=compress&cs=tinysrgb&w=1920',
+          overlay: 'dust',
+          fallbackBg: ['#451a03', '#140804'],
+        },
+        photoMountainDesk: {
+          url: 'https://images.pexels.com/photos/9930098/pexels-photo-9930098.jpeg?auto=compress&cs=tinysrgb&w=1920',
+          overlay: 'dust',
+          fallbackBg: ['#1e293b', '#090d16'],
+        },
+        photoSnowCabin: {
+          url: 'https://images.pexels.com/photos/4969846/pexels-photo-4969846.jpeg?auto=compress&cs=tinysrgb&w=1920',
+          overlay: 'snow',
+          fallbackBg: ['#0f172a', '#04070f'],
+        },
+        photoTokyoRain: {
+          url: 'https://images.pexels.com/photos/18867525/pexels-photo-18867525.jpeg?auto=compress&cs=tinysrgb&w=1920',
+          overlay: 'neonRain',
+          fallbackBg: ['#1e1b4b', '#090717'],
+        },
+      };
+
+      let livePhotoLoaded = false;
+
+      el.liveWallpaperImg.addEventListener('load', () => {
+        if (LIVE_PHOTO_WALLPAPERS[state.styleSettings.scene]) {
+          livePhotoLoaded = true;
+          el.liveWallpaperLayer.classList.add('is-active');
+        }
+      });
+
+      el.liveWallpaperImg.addEventListener('error', () => {
+        livePhotoLoaded = false;
+        el.liveWallpaperLayer.classList.remove('is-active');
+      });
+
+      function syncLiveWallpaper() {
+        const cfg = LIVE_PHOTO_WALLPAPERS[state.styleSettings.scene];
+        if (!cfg) {
+          livePhotoLoaded = false;
+          el.liveWallpaperLayer.classList.remove('is-active');
+          return;
+        }
+        if (el.liveWallpaperImg.dataset.currentUrl !== cfg.url) {
+          livePhotoLoaded = false;
+          el.liveWallpaperLayer.classList.remove('is-active');
+          el.liveWallpaperImg.dataset.currentUrl = cfg.url;
+          el.liveWallpaperImg.src = cfg.url;
+        } else if (el.liveWallpaperImg.complete && el.liveWallpaperImg.naturalWidth > 0) {
+          livePhotoLoaded = true;
+          el.liveWallpaperLayer.classList.add('is-active');
+        }
+      }
+
+      const ctx = el.canvas.getContext('2d');
+      let cw = window.innerWidth;
+      let ch = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const stars = Array.from({ length: 150 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.72,
+        r: Math.random() * 1.45 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 1.5 + 0.4,
+      }));
+
+      const flakes = Array.from({ length: 95 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 2.5 + 0.8,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: Math.random() * 0.0005 + 0.00022,
+        depth: Math.random() * 0.7 + 0.3,
+        sway: Math.random() * Math.PI * 2,
+      }));
+
+      const meteors = Array.from({ length: 3 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.35,
+        len: Math.random() * 70 + 50,
+        speed: Math.random() * 0.006 + 0.005,
+        active: false,
+        cooldown: Math.random() * 240,
+      }));
+
+      const petals = Array.from({ length: 48 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        size: Math.random() * 7 + 5,
+        vx: Math.random() * 0.0004 + 0.00015,
+        vy: Math.random() * 0.00045 + 0.0002,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.03,
+      }));
+
+      // Rainy Day Streaks & Glass Drops
+      const rainStreaks = Array.from({ length: 110 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        len: Math.random() * 18 + 12,
+        speed: Math.random() * 0.014 + 0.012,
+        alpha: Math.random() * 0.35 + 0.15,
+      }));
+
+      const glassDrops = Array.from({ length: 32 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 2.4 + 1.2,
+        vy: Math.random() * 0.00035 + 0.00012,
+      }));
+
+      // Warm Dust Motes / Fireflies / Steam Wisps
+      const warmMotes = Array.from({ length: 55 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 2.6 + 1,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -(Math.random() * 0.00028 + 0.00008),
+        phase: Math.random() * Math.PI * 2,
+      }));
+
+      const cafeBokeh = Array.from({ length: 14 }, () => ({
+        x: Math.random(),
+        y: Math.random() * 0.65,
+        r: Math.random() * 48 + 24,
+        phase: Math.random() * Math.PI * 2,
+      }));
+
+      let smoothFillRatio = 0.54;
+
+      function resizeCanvas() {
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.canvas.width = Math.floor(cw * dpr);
+        el.canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function getTargetFillProgress() {
+        if (state.activeMode === 'timer') {
+          const t = state.timerState;
+          const p = t.totalMs > 0 ? 1 - t.remainingMs / t.totalMs : 0;
+          return 0.50 + Math.min(1, Math.max(0, p)) * 0.32;
+        }
+        if (state.activeMode === 'pomodoro') {
+          const pm = state.pomodoroState;
+          const p = pm.totalMs > 0 ? 1 - pm.remainingMs / pm.totalMs : 0;
+          return 0.50 + Math.min(1, Math.max(0, p)) * 0.32;
+        }
+        if (state.activeMode === 'stopwatch') {
+          const cycle = (state.stopwatchState.elapsedMs % 3600000) / 3600000;
+          return 0.50 + cycle * 0.32;
+        }
+        return 0.58;
+      }
+
+      function drawStars(tSec) {
+        for (const s of stars) {
+          const alpha = 0.32 + 0.58 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x * cw, s.y * ch, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawSnowflakes(tSec, rgb = '255,255,255') {
+        for (const f of flakes) {
+          f.y += f.vy * f.depth * 1.4;
+          f.x += f.vx + Math.sin(tSec * 0.8 + f.sway) * 0.00018;
+          if (f.y > 1.04) { f.y = -0.04; f.x = Math.random(); }
+          if (f.x > 1.04) f.x = -0.04;
+          if (f.x < -0.04) f.x = 1.04;
+
+          ctx.fillStyle = `rgba(${rgb}, ${(0.32 + f.depth * 0.55).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(f.x * cw, f.y * ch, f.r * f.depth, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function renderScene(nowMs) {
+        const tSec = nowMs * 0.001;
+        const scene = state.styleSettings.scene;
+        const targetFill = getTargetFillProgress();
+        smoothFillRatio += (targetFill - smoothFillRatio) * 0.035;
+
+        document.body.classList.remove('contrast-light');
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Live Photo Wallpapers: Transparent 60fps Atmospheric Overlay (with offline fallback)
+        const photoCfg = LIVE_PHOTO_WALLPAPERS[scene];
+        if (photoCfg) {
+          if (!livePhotoLoaded) {
+            const fb = ctx.createLinearGradient(0, 0, 0, ch);
+            fb.addColorStop(0, photoCfg.fallbackBg[0]);
+            fb.addColorStop(1, photoCfg.fallbackBg[1]);
+            ctx.fillStyle = fb;
+            ctx.fillRect(0, 0, cw, ch);
+          }
+
+          if (photoCfg.overlay === 'neonRain') {
+            ctx.lineWidth = 1.2;
+            const tint = '232, 121, 249';
+            for (const r of rainStreaks) {
+              r.y += r.speed;
+              r.x -= r.speed * 0.22;
+              if (r.y > 1.05) { r.y = -0.05; r.x = Math.random() * 1.2; }
+              if (r.x < -0.1) r.x = 1.1;
+              const rx = r.x * cw;
+              const ry = r.y * ch;
+              ctx.strokeStyle = `rgba(${tint}, ${(r.alpha * 0.85).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.moveTo(rx, ry);
+              ctx.lineTo(rx - r.len * 0.22, ry + r.len);
+              ctx.stroke();
+            }
+            for (const d of glassDrops) {
+              d.y += d.vy;
+              if (d.y > 1.05) { d.y = -0.03; d.x = Math.random(); }
+              ctx.fillStyle = 'rgba(224, 242, 254, 0.24)';
+              ctx.beginPath();
+              ctx.arc(d.x * cw, d.y * ch, d.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (photoCfg.overlay === 'snow') {
+            drawSnowflakes(tSec, '255,255,255');
+          } else if (photoCfg.overlay === 'dust') {
+            for (const m of warmMotes) {
+              m.y += m.vy * 0.55;
+              m.x += Math.sin(tSec * 0.7 + m.phase) * 0.00014;
+              if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+              const alpha = 0.18 + 0.34 * (0.5 + 0.5 * Math.sin(tSec + m.phase));
+              ctx.fillStyle = `rgba(254, 215, 170, ${alpha.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(m.x * cw, m.y * ch, m.r * 0.9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          return;
+        }
+
+        if (scene === 'forestCabin') {
+          const sky = ctx.createLinearGradient(0, 0, 0, ch);
+          sky.addColorStop(0, '#04060b');
+          sky.addColorStop(0.48, '#0b111e');
+          sky.addColorStop(1, '#132034');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+
+          drawStars(tSec);
+          drawSnowflakes(tSec);
+
+          const baseY = ch * (1 - smoothFillRatio);
+          const layers = [
+            { offset: -14, amp: 18, freq: 0.0032, speed: 0.28, top: '#ffffff', mid: '#e0f2fe', bot: '#93c5fd' },
+            { offset: 22, amp: 24, freq: 0.0044, speed: -0.22, top: 'rgba(224,242,254,0.84)', mid: 'rgba(186,230,253,0.86)', bot: 'rgba(125,211,252,0.92)' },
+            { offset: 72, amp: 28, freq: 0.0052, speed: 0.18, top: 'rgba(186,230,253,0.56)', mid: 'rgba(147,197,253,0.78)', bot: 'rgba(96,165,250,0.94)' },
+          ];
+
+          layers.forEach((L, idx) => {
+            const y0 = baseY + L.offset;
+            const grad = ctx.createLinearGradient(0, y0 - 20, 0, ch);
+            grad.addColorStop(0, L.top);
+            grad.addColorStop(0.45, L.mid);
+            grad.addColorStop(1, L.bot);
+
+            ctx.beginPath();
+            ctx.moveTo(0, ch);
+            for (let x = 0; x <= cw + 24; x += 24) {
+              const wave =
+                Math.sin(x * L.freq + tSec * L.speed + idx) * L.amp +
+                Math.cos(x * L.freq * 1.9 - tSec * L.speed * 0.7) * (L.amp * 0.35);
+              ctx.lineTo(x, y0 + wave);
+            }
+            ctx.lineTo(cw, ch);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+          });
+        } else if (scene === 'coffeeHouse') {
+          const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.35, 40, cw * 0.5, ch * 0.5, Math.max(cw, ch));
+          bg.addColorStop(0, '#4a2511');
+          bg.addColorStop(0.55, '#26130a');
+          bg.addColorStop(1, '#120804');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Soft bokeh café pendant lights
+          for (const b of cafeBokeh) {
+            const glow = 0.07 + 0.05 * Math.sin(tSec * 0.8 + b.phase);
+            const g = ctx.createRadialGradient(b.x * cw, b.y * ch, 2, b.x * cw, b.y * ch, b.r);
+            g.addColorStop(0, `rgba(251, 191, 36, ${(glow * 2.2).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(217, 119, 6, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(b.x * cw, b.y * ch, b.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Rising coffee steam wisps
+          ctx.strokeStyle = 'rgba(254, 243, 199, 0.08)';
+          ctx.lineWidth = 26;
+          ctx.lineCap = 'round';
+          for (let s = 0; s < 3; s++) {
+            const sx = cw * (0.25 + s * 0.25);
+            ctx.beginPath();
+            for (let y = ch; y >= ch * 0.25; y -= 24) {
+              const drift = Math.sin(y * 0.012 - tSec * 0.9 + s * 2) * 28;
+              if (y === ch) ctx.moveTo(sx + drift, y);
+              else ctx.lineTo(sx + drift, y);
+            }
+            ctx.stroke();
+          }
+
+          // Floating golden dust motes
+          for (const m of warmMotes) {
+            m.y += m.vy;
+            m.x += m.vx + Math.sin(tSec + m.phase) * 0.0001;
+            if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+            const alpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(tSec * 1.4 + m.phase));
+            ctx.fillStyle = `rgba(253, 224, 71, ${alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(m.x * cw, m.y * ch, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (scene === 'rainyDay') {
+          const sky = ctx.createLinearGradient(0, 0, 0, ch);
+          sky.addColorStop(0, '#0b1220');
+          sky.addColorStop(0.55, '#182436');
+          sky.addColorStop(1, '#243447');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Slanted animated rain streaks
+          ctx.lineWidth = 1.2;
+          for (const r of rainStreaks) {
+            r.y += r.speed;
+            r.x -= r.speed * 0.22;
+            if (r.y > 1.05) { r.y = -0.05; r.x = Math.random() * 1.2; }
+            if (r.x < -0.1) r.x = 1.1;
+            const rx = r.x * cw;
+            const ry = r.y * ch;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${r.alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - r.len * 0.22, ry + r.len);
+            ctx.stroke();
+          }
+
+          // Glass window raindrops slowly sliding down
+          for (const d of glassDrops) {
+            d.y += d.vy;
+            if (d.y > 1.05) { d.y = -0.03; d.x = Math.random(); }
+            ctx.fillStyle = 'rgba(224, 242, 254, 0.28)';
+            ctx.beginPath();
+            ctx.arc(d.x * cw, d.y * ch, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (scene === 'cozyLibrary') {
+          const bg = ctx.createRadialGradient(cw * 0.72, ch * 0.22, 30, cw * 0.5, ch * 0.55, Math.max(cw, ch));
+          bg.addColorStop(0, '#78350f');
+          bg.addColorStop(0.42, '#3b180c');
+          bg.addColorStop(1, '#140804');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Warm candlelight desk lamp beam
+          const flicker = 0.12 + 0.04 * Math.sin(tSec * 2.2);
+          const beam = ctx.createRadialGradient(cw * 0.72, ch * 0.22, 10, cw * 0.72, ch * 0.22, Math.min(cw, ch) * 0.65);
+          beam.addColorStop(0, `rgba(251, 191, 36, ${(flicker * 1.8).toFixed(3)})`);
+          beam.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = beam;
+          ctx.fillRect(0, 0, cw, ch);
+
+          // Drifting golden dust particles
+          for (const m of warmMotes) {
+            m.y += m.vy * 0.6;
+            m.x += Math.sin(tSec * 0.6 + m.phase) * 0.00014;
+            if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+            const alpha = 0.2 + 0.35 * (0.5 + 0.5 * Math.sin(tSec + m.phase));
+            ctx.fillStyle = `rgba(254, 215, 170, ${alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(m.x * cw, m.y * ch, m.r * 0.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (scene === 'forestCabin') {
+          const sky = ctx.createLinearGradient(0, 0, 0, ch);
+          sky.addColorStop(0, '#02140d');
+          sky.addColorStop(0.55, '#062c1e');
+          sky.addColorStop(1, '#093826');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+
+          drawStars(tSec);
+
+          // Drifting warm fireflies
+          for (const m of warmMotes) {
+            m.y += m.vy * 0.8;
+            m.x += Math.sin(tSec * 0.9 + m.phase) * 0.0003;
+            if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+            const glow = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 2.1 + m.phase));
+            ctx.fillStyle = `rgba(190, 242, 100, ${glow.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(m.x * cw, m.y * ch, m.r * 1.15, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (scene === 'starfall') {
+          const sky = ctx.createRadialGradient(cw * 0.72, ch * 0.24, 30, cw * 0.5, ch * 0.5, Math.max(cw, ch));
+          sky.addColorStop(0, '#1e293b');
+          sky.addColorStop(0.45, '#0b1020');
+          sky.addColorStop(1, '#03050a');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+
+          drawStars(tSec);
+
+          for (const m of meteors) {
+            if (!m.active) {
+              m.cooldown -= 1;
+              if (m.cooldown <= 0) {
+                m.active = true;
+                m.x = Math.random() * 0.8 + 0.1;
+                m.y = Math.random() * 0.28;
+              }
+            } else {
+              m.x += m.speed;
+              m.y += m.speed * 0.55;
+              const mx = m.x * cw;
+              const my = m.y * ch;
+              const grad = ctx.createLinearGradient(mx, my, mx - m.len, my - m.len * 0.55);
+              grad.addColorStop(0, 'rgba(224,242,254,0.95)');
+              grad.addColorStop(1, 'rgba(224,242,254,0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.moveTo(mx, my);
+              ctx.lineTo(mx - m.len, my - m.len * 0.55);
+              ctx.stroke();
+
+              if (m.x > 1.15 || m.y > 0.85) {
+                m.active = false;
+                m.cooldown = 160 + Math.random() * 260;
+              }
+            }
+          }
+        } else if (scene === 'oceanTide') {
+          const sky = ctx.createLinearGradient(0, 0, 0, ch);
+          sky.addColorStop(0, '#070b18');
+          sky.addColorStop(0.55, '#172554');
+          sky.addColorStop(1, '#0c4a6e');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+          drawStars(tSec);
+
+          const baseY = ch * (1 - smoothFillRatio * 0.78);
+          const waves = [
+            { off: -10, amp: 14, freq: 0.004, spd: 0.7, col: 'rgba(56, 189, 248, 0.28)' },
+            { off: 14, amp: 18, freq: 0.005, spd: -0.55, col: 'rgba(14, 165, 233, 0.45)' },
+            { off: 38, amp: 22, freq: 0.0035, spd: 0.4, col: 'rgba(3, 105, 161, 0.85)' },
+          ];
+          waves.forEach((w, i) => {
+            ctx.beginPath();
+            ctx.moveTo(0, ch);
+            for (let x = 0; x <= cw + 20; x += 20) {
+              const y = baseY + w.off + Math.sin(x * w.freq + tSec * w.spd + i) * w.amp;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(cw, ch);
+            ctx.closePath();
+            ctx.fillStyle = w.col;
+            ctx.fill();
+          });
+        } else if (scene === 'sakuraDusk') {
+          const sky = ctx.createLinearGradient(0, 0, 0, ch);
+          sky.addColorStop(0, '#14112e');
+          sky.addColorStop(0.5, '#3b1d54');
+          sky.addColorStop(1, '#9d4edd');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, cw, ch);
+          drawStars(tSec);
+
+          for (const p of petals) {
+            p.x += p.vx + Math.sin(tSec + p.rot) * 0.00025;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+            if (p.x > 1.05) p.x = -0.05;
+
+            ctx.save();
+            ctx.translate(p.x * cw, p.y * ch);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = 'rgba(251, 207, 232, 0.72)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else if (scene === 'aurora') {
+          ctx.fillStyle = '#040712';
+          ctx.fillRect(0, 0, cw, ch);
+          drawStars(tSec);
+
+          for (let c = 0; c < 3; c++) {
+            const grad = ctx.createLinearGradient(0, ch * 0.1, 0, ch * 0.74);
+            grad.addColorStop(0, 'rgba(45, 212, 191, 0)');
+            grad.addColorStop(0.45, c === 1 ? 'rgba(139, 92, 246, 0.25)' : 'rgba(45, 212, 191, 0.26)');
+            grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+            ctx.beginPath();
+            ctx.moveTo(0, ch * 0.76);
+            for (let x = 0; x <= cw + 30; x += 30) {
+              const y = ch * (0.28 + c * 0.08) + Math.sin(x * 0.003 + tSec * (0.35 + c * 0.12) + c * 2) * 55;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(cw, ch * 0.76);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = '#0c0d12';
+          ctx.fillRect(0, 0, cw, ch);
+          const pulse = 0.5 + 0.5 * Math.sin(tSec * 0.9);
+          const r = Math.min(cw, ch) * (0.36 + pulse * 0.06);
+          const halo = ctx.createRadialGradient(cw / 2, ch / 2, 10, cw / 2, ch / 2, r);
+          halo.addColorStop(0, `rgba(56, 189, 248, ${(0.08 + pulse * 0.06).toFixed(3)})`);
+          halo.addColorStop(1, 'rgba(12, 13, 18, 0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, cw, ch);
+        }
+      }
+
+      // =========================================================================
+      // 6. TIME DISPLAY & GREETING UPDATES
+      // =========================================================================
+      let lastRenderedTimeStr = '';
+
+      function renderDigits(parts) {
+        const str = parts.join(':');
+        if (str === lastRenderedTimeStr && el.timeDisplay.dataset.renderedStyle === state.styleSettings.clockStyle) {
+          return;
+        }
+        lastRenderedTimeStr = str;
+        el.timeDisplay.dataset.renderedStyle = state.styleSettings.clockStyle;
+
+        if (state.styleSettings.clockStyle === 'classic') {
+          el.timeDisplay.innerHTML = parts
+            .map((p, i) => `<span>${p}</span>${i < parts.length - 1 ? '<span class="opacity-45 mx-1">:</span>' : ''}`)
+            .join('');
+        } else {
+          el.timeDisplay.innerHTML = `<span class="flip-group">${parts
+            .map((p, i) => `<span class="flip-card flip-animate">${p}</span>${i < parts.length - 1 ? '<span class="flip-sep">:</span>' : ''}`)
+            .join('')}</span>`;
+        }
+      }
+
+      function applyClockTypographyClasses() {
+        el.timeDisplay.classList.remove('clock-size-small', 'clock-size-medium', 'clock-size-large', 'clock-bigflip');
+        el.timeDisplay.classList.add(`clock-size-${state.styleSettings.clockSize}`);
+        if (state.styleSettings.clockStyle === 'bigFlip') {
+          el.timeDisplay.classList.add('clock-bigflip');
+        }
+        lastRenderedTimeStr = '';
+      }
+
+      function updateDynamicGreetings() {
+        const ist = getISTNow();
+        const name = getDisplayName();
+        el.topGreetingText.textContent = `${ist.greeting}, ${name}`;
+        el.clockGreeting.textContent = `${ist.greeting}, ${name}`;
+        el.clockDateLine.textContent = ist.prettyDate;
+        if (el.morningHelloTitle) {
+          el.morningHelloTitle.textContent = `Hello ${name}`;
+        }
+        if (!el.morningModal.classList.contains('hidden')) {
+          el.morningGreetingSub.textContent = `${ist.greeting} • ${ist.greetingSubtitle}`;
+          el.morningDateLabel.textContent = `${ist.prettyDate} · ${ist.time12} IST`;
+        }
+      }
+
+      function updateTimeDisplay() {
+        if (state.activeMode === 'timer') {
+          const parts = formatHHMMSS(Math.ceil(state.timerState.remainingMs / 1000));
+          renderDigits(parts);
+          if (state.timerState.status === 'running') document.title = `${parts.join(':')} · Timer — Serene Study`;
+        } else if (state.activeMode === 'pomodoro') {
+          const totalSec = Math.ceil(state.pomodoroState.remainingMs / 1000);
+          const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+          const secs = String(totalSec % 60).padStart(2, '0');
+          renderDigits([mins, secs]);
+          if (state.pomodoroState.status === 'running') document.title = `${mins}:${secs} · Pomodoro — Serene Study`;
+        } else if (state.activeMode === 'stopwatch') {
+          const parts = formatHHMMSS(Math.floor(state.stopwatchState.elapsedMs / 1000));
+          renderDigits(parts);
+          if (state.stopwatchState.status === 'running') document.title = `${parts.join(':')} · Stopwatch — Serene Study`;
+        } else {
+          const ist = getISTNow();
+          renderDigits(ist.time24.split(':'));
+          el.clockGreeting.textContent = `${ist.greeting}, ${getDisplayName()}`;
+          el.clockDateLine.textContent = ist.prettyDate;
+          document.title = 'Serene Study — Atmospheric Focus Sanctuary';
+        }
+      }
+
+      // =========================================================================
+      // 7. CORE ENGINE LOOP (60FPS + TIMERS + AUTO-PERSIST)
+      // =========================================================================
+      function recordStudySeconds(sec) {
+        const { dateKey } = getISTNow();
+        state.studyLogByDate[dateKey] = (state.studyLogByDate[dateKey] || 0) + sec;
+        updateTopProgressPill();
+      }
+
+      function mainLoop(now) {
+        const delta = lastFrameTs ? Math.min(1000, Math.max(0, now - lastFrameTs)) : 0;
+        lastFrameTs = now;
+
+        let isStudyingNow = false;
+
+        if (state.activeMode === 'timer' && state.timerState.status === 'running') {
+          state.timerState.remainingMs = Math.max(0, state.timerState.remainingMs - delta);
+          isStudyingNow = true;
+          if (state.timerState.remainingMs <= 0) {
+            state.timerState.status = 'idle';
+            state.totalSessions += 1;
+            playCompletionChime();
+            showToast('Timer complete! Great focus session.');
+            saveAllState();
+            syncControlsUI();
+          }
+        }
+
+        if (state.activeMode === 'pomodoro' && state.pomodoroState.status === 'running') {
+          state.pomodoroState.remainingMs = Math.max(0, state.pomodoroState.remainingMs - delta);
+          if (state.pomodoroState.phase === 'study') isStudyingNow = true;
+          if (state.pomodoroState.remainingMs <= 0) {
+            handlePomodoroComplete();
+          }
+        }
+
+        if (state.activeMode === 'stopwatch' && state.stopwatchState.status === 'running') {
+          state.stopwatchState.elapsedMs += delta;
+          isStudyingNow = true;
+        }
+
+        if (isStudyingNow) {
+          studySecAccumulatorMs += delta;
+          if (studySecAccumulatorMs >= 1000) {
+            const whole = Math.floor(studySecAccumulatorMs / 1000);
+            studySecAccumulatorMs -= whole * 1000;
+            recordStudySeconds(whole);
+          }
+          if (now - lastPersistTickTs >= 5000) {
+            lastPersistTickTs = now;
+            saveAllState();
+          }
+        }
+
+        updateTimeDisplay();
+        renderScene(now);
+        requestAnimationFrame(mainLoop);
+      }
+
+      // =========================================================================
+      // 8. POMODORO AUTO-CYCLE & STOPWATCH LAPS
+      // =========================================================================
+      function setPomodoroPhase(phase, autoStart = false) {
+        const pm = state.pomodoroState;
+        pm.phase = phase;
+        pm.totalMs = pm.durations[phase] * 60 * 1000;
+        pm.remainingMs = pm.totalMs;
+        pm.status = autoStart ? 'running' : 'idle';
+        saveAllState();
+        syncControlsUI();
+      }
+
+      function handlePomodoroComplete() {
+        const pm = state.pomodoroState;
+        pm.status = 'idle';
+        playCompletionChime();
+
+        if (pm.phase === 'study') {
+          state.totalSessions += 1;
+        }
+
+        if (!pm.autoCycle) {
+          showToast('Session complete!');
+          saveAllState();
+          syncControlsUI();
+          return;
+        }
+
+        if (pm.phase === 'study') {
+          showToast('Study done! Starting Short Break.');
+          setPomodoroPhase('shortBreak', true);
+        } else if (pm.phase === 'shortBreak') {
+          pm.completedShortBreaks += 1;
+          if (pm.completedShortBreaks >= 4) {
+            showToast('4 cycles complete! Starting Long Break.');
+            setPomodoroPhase('longBreak', true);
+          } else {
+            showToast('Break over! Back to Study.');
+            setPomodoroPhase('study', true);
+          }
+        } else {
+          pm.completedShortBreaks = 0;
+          showToast('Long Break complete! Starting fresh Study cycle.');
+          setPomodoroPhase('study', true);
+        }
+      }
+
+      function handleSkipPomodoro() {
+        const pm = state.pomodoroState;
+        if (pm.phase === 'study') {
+          setPomodoroPhase('shortBreak', false);
+        } else if (pm.phase === 'shortBreak') {
+          pm.completedShortBreaks += 1;
+          if (pm.completedShortBreaks >= 4) setPomodoroPhase('longBreak', false);
+          else setPomodoroPhase('study', false);
+        } else {
+          pm.completedShortBreaks = 0;
+          setPomodoroPhase('study', false);
+        }
+        showToast(`Switched to ${pm.phase === 'study' ? 'Study' : pm.phase === 'shortBreak' ? 'Short Break' : 'Long Break'}`);
+      }
+
+      function handleAddLap() {
+        const parts = formatHHMMSS(Math.floor(state.stopwatchState.elapsedMs / 1000));
+        state.stopwatchState.laps.unshift({
+          num: state.stopwatchState.laps.length + 1,
+          time: parts.join(':'),
+        });
+        saveAllState();
+        renderLaps();
+      }
+
+      function renderLaps() {
+        const laps = state.stopwatchState.laps;
+        if (state.activeMode !== 'stopwatch' || laps.length === 0) {
+          el.lapsContainer.classList.add('hidden');
+          return;
+        }
+        el.lapsContainer.classList.remove('hidden');
+        el.lapsContainer.innerHTML = laps
+          .map((l) => `<div class="flex justify-between px-2 py-1 rounded-lg bg-current/5"><span class="opacity-70">Lap ${l.num}</span><span class="font-semibold tabular-nums">${l.time}</span></div>`)
+          .join('');
+      }
+
+      // =========================================================================
+      // 9. UI SYNCHRONIZATION & PROGRESS MODAL
+      // =========================================================================
+      function syncControlsUI() {
+        const mode = state.activeMode;
+
+        el.modePills.forEach((btn) => {
+          const active = btn.dataset.appMode === mode;
+          btn.classList.toggle('bg-white/15', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-white/15', active);
+          btn.classList.toggle('text-slate-400', !active);
+          btn.classList.toggle('border-transparent', !active);
+        });
+
+        el.pomoSubBar.classList.toggle('hidden', mode !== 'pomodoro');
+        el.timerSubBar.classList.toggle('hidden', !(mode === 'timer' && state.timerState.status !== 'running'));
+        el.clockGreeting.classList.toggle('hidden', mode !== 'clock');
+        el.clockDateLine.classList.toggle('hidden', mode !== 'clock');
+        el.actionButtonsRow.classList.toggle('hidden', mode === 'clock');
+
+        if (mode === 'pomodoro') {
+          const pm = state.pomodoroState;
+          el.pomoMinInput.value = pm.durations[pm.phase];
+          el.autoCycleLabel.textContent = pm.autoCycle ? 'ON' : 'OFF';
+          el.pomoPhaseBtns.forEach((b) => {
+            b.classList.toggle('subbar-btn-active', b.dataset.pomoPhase === pm.phase);
+          });
+          el.pomoDots.forEach((dot, i) => {
+            dot.style.opacity = i < pm.completedShortBreaks ? '1' : '0.25';
+          });
+        }
+
+        if (mode === 'timer') {
+          el.timerMinInput.value = state.timerState.durationMin;
+        }
+
+        let status = 'idle';
+        let pillText = 'Ready';
+        if (mode === 'timer') {
+          status = state.timerState.status;
+          pillText = status === 'running' ? 'Focusing' : status === 'paused' ? 'Paused' : 'Ready';
+          el.contextBtn.classList.add('hidden');
+        } else if (mode === 'pomodoro') {
+          status = state.pomodoroState.status;
+          const phaseName = state.pomodoroState.phase === 'study' ? 'Focusing' : state.pomodoroState.phase === 'shortBreak' ? 'Short Break' : 'Long Break';
+          pillText = status === 'paused' ? `Paused · ${phaseName}` : phaseName;
+          el.contextBtn.classList.remove('hidden');
+          el.contextBtnLabel.textContent = 'Skip';
+        } else if (mode === 'stopwatch') {
+          status = state.stopwatchState.status;
+          pillText = status === 'running' ? 'Studying' : status === 'paused' ? 'Paused' : 'Stopwatch';
+          el.contextBtn.classList.remove('hidden');
+          el.contextBtnLabel.textContent = 'Lap';
+        } else {
+          pillText = 'IST · Kolkata';
+        }
+
+        el.statusPill.textContent = pillText;
+        el.primaryBtnLabel.textContent = status === 'running' ? 'Pause' : status === 'paused' ? 'Resume' : 'Start';
+        el.primaryPlaySvg.classList.toggle('hidden', status === 'running');
+        el.primaryPauseSvg.classList.toggle('hidden', status !== 'running');
+
+        renderLaps();
+      }
+
+      function syncStyleUI() {
+        applyClockTypographyClasses();
+        syncLiveWallpaper();
+        el.styleClockBtns.forEach((b) => {
+          const act = b.dataset.clockStyle === state.styleSettings.clockStyle;
+          b.classList.toggle('ring-2', act);
+          b.classList.toggle('ring-sky-400', act);
+        });
+        el.styleSceneBtns.forEach((b) => {
+          const act = b.dataset.scene === state.styleSettings.scene;
+          b.classList.toggle('ring-2', act);
+          b.classList.toggle('ring-sky-400', act);
+        });
+        el.styleSizeBtns.forEach((b) => {
+          const act = b.dataset.clockSize === state.styleSettings.clockSize;
+          b.classList.toggle('bg-white/15', act);
+          b.classList.toggle('text-white', act);
+        });
+      }
+
+      function syncSoundUI() {
+        el.ambientBtns.forEach((b) => {
+          const act = b.dataset.ambient === state.soundSettings.ambient;
+          b.classList.toggle('ring-2', act);
+          b.classList.toggle('ring-sky-400', act);
+        });
+        el.volumeSlider.value = state.soundSettings.volume;
+        el.volumePctLabel.textContent = `${state.soundSettings.volume}%`;
+        el.chimeToggle.checked = state.soundSettings.chime;
+      }
+
+      function calculateStreak() {
+        const days = getPastISTDays(60).reverse();
+        let streak = 0;
+        for (let i = 0; i < days.length; i++) {
+          const sec = state.studyLogByDate[days[i].dateKey] || 0;
+          if (sec >= 60) {
+            streak++;
+          } else if (i > 0) {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function updateTopProgressPill() {
+        const { dateKey } = getISTNow();
+        const todaySec = state.studyLogByDate[dateKey] || 0;
+        el.topTodayTime.textContent = formatDurationHM(todaySec);
+        el.topStreakCount.textContent = calculateStreak();
+      }
+
+      function renderProgressModal() {
+        const { dateKey: todayKey } = getISTNow();
+        const last7 = getPastISTDays(7);
+        const todaySec = state.studyLogByDate[todayKey] || 0;
+
+        el.progToday.textContent = formatDurationHM(todaySec);
+        el.progStreak.textContent = `${calculateStreak()} days`;
+        el.progSessions.textContent = state.totalSessions;
+
+        let maxMin = 15;
+        const bars = last7.map((d) => {
+          const mins = Math.round((state.studyLogByDate[d.dateKey] || 0) / 60);
+          if (mins > maxMin) maxMin = mins;
+          return { ...d, mins };
+        });
+
+        el.progBarChart.innerHTML = bars
+          .map((b) => {
+            const pct = Math.max(5, Math.round((b.mins / maxMin) * 100));
+            const isToday = b.dateKey === todayKey;
+            return `
+              <div class="flex-1 flex flex-col items-center h-full justify-end">
+                <span class="text-[10px] text-slate-400 mb-1 tabular-nums">${b.mins}m</span>
+                <div class="w-full max-w-[32px] h-20 bg-white/5 rounded-lg flex items-end p-0.5">
+                  <div class="w-full rounded-md transition-all duration-500 ${isToday ? 'bg-sky-400' : 'bg-indigo-400/55'}" style="height:${b.mins > 0 ? pct : 5}%"></div>
+                </div>
+                <span class="text-[10px] mt-1.5 ${isToday ? 'text-sky-300 font-semibold' : 'text-slate-400'}">${b.weekday}</span>
+              </div>
+            `;
+          })
+          .join('');
+
+        const keys = Object.keys(state.studyLogByDate).filter((k) => state.studyLogByDate[k] > 0).sort((a, b) => (a < b ? 1 : -1));
+        el.progHistoryList.innerHTML = keys.length
+          ? keys
+              .map((k) => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.04] text-xs">
+                  <span class="text-slate-300">${k}${k === todayKey ? ' <span class="text-sky-400 ml-1">(Today)</span>' : ''}</span>
+                  <span class="font-semibold text-white tabular-nums">${formatDurationHM(state.studyLogByDate[k])}</span>
+                </div>
+              `)
+              .join('')
+          : '<div class="text-center text-xs text-slate-500 py-4">Start a focus session to record your daily log.</div>';
+      }
+
+      // =========================================================================
+      // 10. MY TASKS DRAWER & "HELLO WRIDDHIMAN" ONCE-PER-DAY POPUP (AFTER 8 AM IST)
+      // =========================================================================
+      function renderTasksDrawer() {
+        const dateKey = el.taskDateInput.value || getISTNow().dateKey;
+        const list = state.tasksByDate[dateKey] || [];
+        const doneCount = list.filter((t) => t.done).length;
+
+        el.drawerTaskCount.textContent = `${doneCount} of ${list.length}`;
+        el.drawerProgressBar.style.width = list.length ? `${Math.round((doneCount / list.length) * 100)}%` : '0%';
+
+        const todayList = state.tasksByDate[getISTNow().dateKey] || [];
+        el.topBriefBadge.classList.toggle('hidden', todayList.filter((t) => !t.done).length === 0);
+
+        el.drawerTaskList.innerHTML = '';
+        if (list.length === 0) {
+          el.drawerTaskList.innerHTML = '<div class="text-center text-xs text-slate-500 py-10">Nothing on the list yet</div>';
+          return;
+        }
+
+        list.forEach((task) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.05] group';
+
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-2.5 flex-1 cursor-pointer min-w-0';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = task.done;
+          cb.className = 'w-4 h-4 accent-sky-400 rounded cursor-pointer shrink-0';
+          cb.addEventListener('change', () => {
+            task.done = cb.checked;
+            saveAllState();
+            renderTasksDrawer();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = task.text;
+          span.className = `text-xs truncate ${task.done ? 'line-through text-slate-500' : 'text-slate-100'}`;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'text-slate-500 hover:text-rose-400 text-sm px-1 opacity-60 group-hover:opacity-100';
+          del.innerHTML = '&times;';
+          del.addEventListener('click', () => {
+            state.tasksByDate[dateKey] = list.filter((t) => t.id !== task.id);
+            saveAllState();
+            renderTasksDrawer();
+          });
+
+          row.appendChild(label);
+          row.appendChild(del);
+          el.drawerTaskList.appendChild(row);
+        });
+      }
+
+      function toggleDrawer(forceOpen) {
+        const isClosed = el.taskDrawer.classList.contains('drawer-closed');
+        const open = typeof forceOpen === 'boolean' ? forceOpen : isClosed;
+        el.taskDrawer.classList.toggle('drawer-closed', !open);
+        el.drawerEdgeChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (el.creatorBadge) {
+          el.creatorBadge.classList.toggle('creator-badge-hidden', open);
+        }
+      }
+
+      function renderMorningTasks() {
+        const { dateKey } = getISTNow();
+        const list = state.tasksByDate[dateKey] || [];
+        el.morningTasksList.innerHTML = '';
+        if (list.length === 0) {
+          el.morningTasksList.innerHTML = '<div class="text-center text-xs text-slate-400 py-5 bg-white/[0.03] rounded-2xl border border-white/[0.06]">No tasks added for today yet. Add one below!</div>';
+          return;
+        }
+        list.forEach((task) => {
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.08] cursor-pointer';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = task.done;
+          cb.className = 'w-4 h-4 accent-sky-400 rounded cursor-pointer shrink-0';
+          cb.addEventListener('change', () => {
+            task.done = cb.checked;
+            saveAllState();
+            renderMorningTasks();
+            renderTasksDrawer();
+          });
+          const span = document.createElement('span');
+          span.textContent = task.text;
+          span.className = `text-xs ${task.done ? 'line-through text-slate-500' : 'text-slate-100'}`;
+          label.appendChild(cb);
+          label.appendChild(span);
+          el.morningTasksList.appendChild(label);
+        });
+      }
+
+      function openMorningPopup(isPreview = false) {
+        const ist = getISTNow();
+        const name = getDisplayName();
+        el.morningGreetingSub.textContent = `${ist.greeting} • ${ist.greetingSubtitle}`;
+        el.morningHelloTitle.textContent = `Hello ${name}`;
+        el.morningDateLabel.textContent = `${ist.prettyDate} · ${ist.time12} IST`;
+        renderMorningTasks();
+        el.morningModal.classList.remove('hidden');
+        el.morningModal.classList.add('flex');
+        if (!isPreview) {
+          playCompletionChime();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              const count = (state.tasksByDate[ist.dateKey] || []).filter((t) => !t.done).length;
+              new Notification(`Hello ${name} — ${ist.greeting}`, {
+                body: count > 0 ? `You have ${count} task(s) planned for today.` : 'Ready for a focused study session in Serene Study?',
+              });
+            }
+          } catch {}
+        }
+      }
+
+      function checkDailyWelcomePopup() {
+        const ist = getISTNow();
+        if (ist.hour >= 8 && state.lastGreetingPopupDate !== ist.dateKey) {
+          state.lastGreetingPopupDate = ist.dateKey;
+          saveAllState();
+          openMorningPopup(false);
+        }
+      }
+
+      function syncAllUI() {
+        updateDynamicGreetings();
+        syncControlsUI();
+        syncStyleUI();
+        syncSoundUI();
+        updateTopProgressPill();
+        renderTasksDrawer();
+      }
+
+      // =========================================================================
+      // 11. EVENT LISTENERS
+      // =========================================================================
+      el.modePills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeMode = btn.dataset.appMode;
+          saveAllState();
+          syncControlsUI();
+        });
+      });
+
+      el.primaryBtn.addEventListener('click', () => {
+        const mode = state.activeMode;
+        if (mode === 'timer') {
+          if (state.timerState.status === 'running') {
+            state.timerState.status = 'paused';
+          } else {
+            if (state.timerState.remainingMs <= 0) state.timerState.remainingMs = state.timerState.totalMs;
+            state.timerState.status = 'running';
+          }
+        } else if (mode === 'pomodoro') {
+          if (state.pomodoroState.status === 'running') {
+            state.pomodoroState.status = 'paused';
+          } else {
+            if (state.pomodoroState.remainingMs <= 0) state.pomodoroState.remainingMs = state.pomodoroState.totalMs;
+            state.pomodoroState.status = 'running';
+          }
+        } else if (mode === 'stopwatch') {
+          state.stopwatchState.status = state.stopwatchState.status === 'running' ? 'paused' : 'running';
+        }
+        saveAllState();
+        syncControlsUI();
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        const mode = state.activeMode;
+        if (mode === 'timer') {
+          state.timerState.status = 'idle';
+          state.timerState.remainingMs = state.timerState.totalMs;
+        } else if (mode === 'pomodoro') {
+          state.pomodoroState.status = 'idle';
+          state.pomodoroState.remainingMs = state.pomodoroState.totalMs;
+        } else if (mode === 'stopwatch') {
+          state.stopwatchState.status = 'idle';
+          state.stopwatchState.elapsedMs = 0;
+          state.stopwatchState.laps = [];
+        }
+        saveAllState();
+        syncControlsUI();
+      });
+
+      el.contextBtn.addEventListener('click', () => {
+        if (state.activeMode === 'pomodoro') handleSkipPomodoro();
+        else if (state.activeMode === 'stopwatch') handleAddLap();
+      });
+
+      function setTimerMinutes(m) {
+        const clamped = Math.min(360, Math.max(1, parseInt(m, 10) || 1));
+        state.timerState.durationMin = clamped;
+        state.timerState.totalMs = clamped * 60 * 1000;
+        state.timerState.remainingMs = state.timerState.totalMs;
+        state.timerState.status = 'idle';
+        saveAllState();
+        syncControlsUI();
+      }
+      el.timerPresetBtns.forEach((b) => b.addEventListener('click', () => setTimerMinutes(b.dataset.presetMin)));
+      el.timerDecBtn.addEventListener('click', () => setTimerMinutes(state.timerState.durationMin - 1));
+      el.timerIncBtn.addEventListener('click', () => setTimerMinutes(state.timerState.durationMin + 1));
+      el.timerMinInput.addEventListener('change', (e) => setTimerMinutes(e.target.value));
+
+      el.pomoPhaseBtns.forEach((b) => b.addEventListener('click', () => setPomodoroPhase(b.dataset.pomoPhase, false)));
+      function setPomoMinutes(m) {
+        const clamped = Math.min(180, Math.max(1, parseInt(m, 10) || 1));
+        const phase = state.pomodoroState.phase;
+        state.pomodoroState.durations[phase] = clamped;
+        state.pomodoroState.totalMs = clamped * 60 * 1000;
+        state.pomodoroState.remainingMs = state.pomodoroState.totalMs;
+        state.pomodoroState.status = 'idle';
+        saveAllState();
+        syncControlsUI();
+      }
+      el.pomoDecBtn.addEventListener('click', () => setPomoMinutes(state.pomodoroState.durations[state.pomodoroState.phase] - 1));
+      el.pomoIncBtn.addEventListener('click', () => setPomoMinutes(state.pomodoroState.durations[state.pomodoroState.phase] + 1));
+      el.pomoMinInput.addEventListener('change', (e) => setPomoMinutes(e.target.value));
+      el.autoCycleToggleBtn.addEventListener('click', () => {
+        state.pomodoroState.autoCycle = !state.pomodoroState.autoCycle;
+        saveAllState();
+        syncControlsUI();
+        showToast(`Auto Cycle ${state.pomodoroState.autoCycle ? 'ON' : 'OFF'}`);
+      });
+
+      function closeAllPopovers() {
+        el.stylePopover.classList.add('hidden');
+        el.soundPopover.classList.add('hidden');
+      }
+      el.dockTasksBtn.addEventListener('click', () => toggleDrawer());
+      el.drawerEdgeToggle.addEventListener('click', () => toggleDrawer());
+      el.closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+
+      el.dockStyleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasHidden = el.stylePopover.classList.contains('hidden');
+        closeAllPopovers();
+        if (wasHidden) el.stylePopover.classList.remove('hidden');
+      });
+      el.closeStyleBtn.addEventListener('click', () => el.stylePopover.classList.add('hidden'));
+
+      el.dockSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasHidden = el.soundPopover.classList.contains('hidden');
+        closeAllPopovers();
+        if (wasHidden) el.soundPopover.classList.remove('hidden');
+      });
+      el.closeSoundBtn.addEventListener('click', () => el.soundPopover.classList.add('hidden'));
+
+      document.addEventListener('click', (e) => {
+        if (!el.stylePopover.contains(e.target) && !el.dockStyleBtn.contains(e.target)) {
+          el.stylePopover.classList.add('hidden');
+        }
+        if (!el.soundPopover.contains(e.target) && !el.dockSoundBtn.contains(e.target)) {
+          el.soundPopover.classList.add('hidden');
+        }
+      });
+
+      el.styleClockBtns.forEach((b) => b.addEventListener('click', () => {
+        state.styleSettings.clockStyle = b.dataset.clockStyle;
+        saveAllState();
+        syncStyleUI();
+      }));
+      el.styleSceneBtns.forEach((b) => b.addEventListener('click', () => {
+        state.styleSettings.scene = b.dataset.scene;
+        saveAllState();
+        syncStyleUI();
+      }));
+      el.styleSizeBtns.forEach((b) => b.addEventListener('click', () => {
+        state.styleSettings.clockSize = b.dataset.clockSize;
+        saveAllState();
+        syncStyleUI();
+      }));
+
+      el.ambientBtns.forEach((b) => b.addEventListener('click', () => {
+        state.soundSettings.ambient = b.dataset.ambient;
+        startAmbientSound(state.soundSettings.ambient);
+        saveAllState();
+        syncSoundUI();
+      }));
+      el.volumeSlider.addEventListener('input', (e) => {
+        state.soundSettings.volume = parseInt(e.target.value, 10);
+        el.volumePctLabel.textContent = `${state.soundSettings.volume}%`;
+        if (masterGain) masterGain.gain.value = (state.soundSettings.volume / 100) * 0.35;
+        saveAllState();
+      });
+      el.chimeToggle.addEventListener('change', (e) => {
+        state.soundSettings.chime = e.target.checked;
+        saveAllState();
+      });
+
+      el.dockFullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      function openProgress() {
+        renderProgressModal();
+        el.progressModal.classList.remove('hidden');
+        el.progressModal.classList.add('flex');
+      }
+      el.topProgressBtn.addEventListener('click', openProgress);
+      el.dockProgressBtn.addEventListener('click', openProgress);
+      el.closeProgressBtn.addEventListener('click', () => {
+        el.progressModal.classList.add('hidden');
+        el.progressModal.classList.remove('flex');
+      });
+
+      el.taskDateInput.addEventListener('change', renderTasksDrawer);
+      el.addTaskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = el.newTaskInput.value.trim();
+        if (!text) return;
+        const dk = el.taskDateInput.value || getISTNow().dateKey;
+        if (!state.tasksByDate[dk]) state.tasksByDate[dk] = [];
+        state.tasksByDate[dk].push({ id: Date.now().toString(36), text, done: false });
+        el.newTaskInput.value = '';
+        saveAllState();
+        renderTasksDrawer();
+      });
+
+      el.previewMorningBtn.addEventListener('click', () => openMorningPopup(true));
+      el.topBriefBtn.addEventListener('click', () => openMorningPopup(true));
+      el.closeMorningBtn.addEventListener('click', () => {
+        el.morningModal.classList.add('hidden');
+        el.morningModal.classList.remove('flex');
+      });
+      el.morningStartDayBtn.addEventListener('click', () => {
+        el.morningModal.classList.add('hidden');
+        el.morningModal.classList.remove('flex');
+      });
+      el.morningAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = el.morningAddInput.value.trim();
+        if (!text) return;
+        const dk = getISTNow().dateKey;
+        if (!state.tasksByDate[dk]) state.tasksByDate[dk] = [];
+        state.tasksByDate[dk].push({ id: Date.now().toString(36), text, done: false });
+        el.morningAddInput.value = '';
+        saveAllState();
+        renderMorningTasks();
+        renderTasksDrawer();
+      });
+
+      el.notifToggleBtn.addEventListener('click', async () => {
+        if (!('Notification' in window)) return showToast('Notifications not supported here.');
+        const perm = await Notification.requestPermission();
+        el.notifToggleBtn.textContent = perm === 'granted' ? 'Desktop Notifications Enabled' : 'Enable Desktop Notifications';
+        showToast(perm === 'granted' ? 'Desktop notifications enabled!' : 'Permission not granted.');
+      });
+
+      // Editable Display Name Modal
+      function openNameModal() {
+        el.nameInput.value = state.userName || '';
+        el.nameModal.classList.remove('hidden');
+        el.nameModal.classList.add('flex');
+        setTimeout(() => el.nameInput.focus(), 50);
+      }
+      function closeNameModal() {
+        el.nameModal.classList.add('hidden');
+        el.nameModal.classList.remove('flex');
+      }
+      el.topGreetingPill.addEventListener('click', openNameModal);
+      el.closeNameBtn.addEventListener('click', closeNameModal);
+      el.cancelNameBtn.addEventListener('click', closeNameModal);
+      el.nameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.userName = formatDisplayName(el.nameInput.value);
+        saveAllState();
+        updateDynamicGreetings();
+        closeNameModal();
+        showToast(`Greeting updated for ${getDisplayName()}`);
+      });
+
+      el.topStorageBtn.addEventListener('click', () => {
+        el.storageModal.classList.remove('hidden');
+        el.storageModal.classList.add('flex');
+      });
+      el.closeStorageBtn.addEventListener('click', () => {
+        el.storageModal.classList.add('hidden');
+        el.storageModal.classList.remove('flex');
+      });
+
+      el.linkNewFileBtn.addEventListener('click', async () => {
+        if (!('showSaveFilePicker' in window)) return showToast('Use Chrome or Edge on desktop for direct file sync.');
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'serene-study-save.json',
+            types: [{ description: 'JSON Save File', accept: { 'application/json': ['.json'] } }],
+          });
+          linkedFileHandle = handle;
+          await idbSet('fileHandle', handle);
+          await writeToLinkedFile();
+          el.fileSyncBadge.textContent = handle.name;
+          el.fileSyncBadge.className = 'text-emerald-400 font-medium';
+          showToast('Linked & synced to laptop file!');
+        } catch {}
+      });
+
+      el.openExistingFileBtn.addEventListener('click', async () => {
+        if (!('showOpenFilePicker' in window)) return showToast('Use Chrome or Edge on desktop for direct file sync.');
+        try {
+          const [handle] = await window.showOpenFilePicker({
+            types: [{ description: 'JSON Save File', accept: { 'application/json': ['.json'] } }],
+          });
+          linkedFileHandle = handle;
+          await idbSet('fileHandle', handle);
+          await readFromLinkedFile(handle);
+          showToast('Loaded & linked laptop save file!');
+        } catch {}
+      });
+
+      el.reconnectFileBtn.addEventListener('click', async () => {
+        if (!linkedFileHandle) return;
+        try {
+          const perm = await linkedFileHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            await readFromLinkedFile(linkedFileHandle);
+            el.reconnectBanner.classList.add('hidden');
+            showToast('Reconnected & loaded laptop save file!');
+          }
+        } catch {}
+      });
+      el.dismissReconnectBtn.addEventListener('click', () => el.reconnectBanner.classList.add('hidden'));
+
+      el.exportJsonBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `serene-study-save-${getISTNow().dateKey}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported!');
+      });
+
+      function importFromFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            mergeState(JSON.parse(reader.result));
+            saveAllState();
+            syncAllUI();
+            showToast('Backup restored successfully!');
+          } catch {
+            showToast('Invalid JSON backup file.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      el.importJsonInput.addEventListener('change', (e) => importFromFile(e.target.files[0]));
+
+      window.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        el.dropOverlay.classList.remove('hidden');
+        el.dropOverlay.classList.add('flex');
+      });
+      window.addEventListener('dragleave', (e) => {
+        if (e.relatedTarget === null) {
+          el.dropOverlay.classList.add('hidden');
+          el.dropOverlay.classList.remove('flex');
+        }
+      });
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.dropOverlay.classList.add('hidden');
+        el.dropOverlay.classList.remove('flex');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file && file.name.endsWith('.json')) importFromFile(file);
+      });
+
+      const QUOTES = [
+        '"Small, calm steps every day build mountains."',
+        '"Time is what we want most, but what we use worst." — William Penn',
+        '"Deep focus is a quiet superpower."',
+        '"Consistency gently outperforms intensity."',
+        '"One serene session at a time."',
+      ];
+      let quoteIdx = 0;
+      setInterval(() => {
+        quoteIdx = (quoteIdx + 1) % QUOTES.length;
+        el.studyQuote.textContent = QUOTES[quoteIdx];
+      }, 28000);
+
+      // Flush state on close or tab hide
+      window.addEventListener('beforeunload', saveAllState);
+      window.addEventListener('pagehide', saveAllState);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveAllState();
+      });
+
+      // =========================================================================
+      // 12. INITIALIZATION
+      // =========================================================================
+      window.addEventListener('load', async () => {
+        el.taskDateInput.value = getISTNow().dateKey;
+        await loadAllState();
+        await detectSystemUserName();
+        syncAllUI();
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+          el.notifToggleBtn.textContent = 'Desktop Notifications Enabled';
+        }
+
+        requestAnimationFrame(mainLoop);
+
+        // Refresh IST greeting every 30 seconds
+        setInterval(updateDynamicGreetings, 30000);
+
+        // Check once-per-day "Hello Wriddhiman" popup (after 8:00 AM IST)
+        checkDailyWelcomePopup();
+        setInterval(checkDailyWelcomePopup, 15000);
+      });
+    })();
+  </script>
+</body>
+</html>
