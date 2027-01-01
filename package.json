@@ -1,0 +1,15 @@
+{
+  "name": "serene-study",
+  "version": "1.0.0",
+  "description": "Serene Study Timer & Daily Planner",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . \"Serene Study\" --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
